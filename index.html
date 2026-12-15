@@ -565,34 +565,21 @@
     }
 
     const q = normalizeText(raw);
-    const results = [];
-
+    const dictMatches = [];
     LOCAL_DICT.forEach(entry => {
       const hit = entry.jp.some(alias => {
         const a = normalizeText(alias);
         return a.includes(q) || q.includes(a);
       });
-      if (hit) {
-        results.push({
-          tag: "即変換ヒット",
-          en: entry.en,
-          placeId: entry.placeId || "",
-          iconUrl: "",
-          sub: `${entry.jp[0]} / ${entry.note}`,
-          isDict: true
-        });
-      }
+      if (hit) dictMatches.push(entry);
     });
 
-    if (results.length > 0) {
-      renderResults(results);
-      status.textContent = `${results.length}件ヒット（画像・公式検索結果を取得中...）`;
-    } else {
-      status.textContent = "画像・英語タイトルを検索中...";
-      document.getElementById("resultList").innerHTML = "";
-    }
-
     btn.disabled = true;
+    status.textContent = "画像・制作者・英語タイトルを検索中...";
+    document.getElementById("resultList").innerHTML = "";
+
+    const results = [];
+
     try {
       const res = await fetch(`/api/search?q=${encodeURIComponent(raw)}`);
       if (!res.ok) throw new Error("api error");
@@ -605,27 +592,31 @@
           const placeId = String(game.rootPlaceId || "");
           const creator = game.creator && game.creator.name ? `制作: ${game.creator.name}` : "";
           const playing = formatPlaying(game.playing);
-          const metaParts = [creator, playing, placeId ? `ID: ${placeId}` : ""].filter(Boolean);
 
-          const dictMatch = results.find(r => r.en.toLowerCase() === enName.toLowerCase());
-          if (dictMatch) {
-            if (game.iconUrl) dictMatch.iconUrl = game.iconUrl;
-            if (!dictMatch.placeId && placeId) dictMatch.placeId = placeId;
-            if (creator || playing) {
-              dictMatch.sub = `${dictMatch.sub} ・ ${[creator, playing].filter(Boolean).join(" / ")}`;
-            }
-          } else {
-            results.push({
-              tag: "ROBLOX公式取得",
-              en: enName,
-              placeId,
-              iconUrl: game.iconUrl || "",
-              sub: metaParts.join(" / "),
-              isDict: false
-            });
-          }
+          const matchedEntry = dictMatches.find(d =>
+            d.en.toLowerCase() === enName.toLowerCase() ||
+            (d.placeId && d.placeId === placeId)
+          );
+
+          const subParts = [];
+          if (matchedEntry) subParts.push(matchedEntry.note);
+          if (creator) subParts.push(creator);
+          if (playing) subParts.push(playing);
+          if (placeId) subParts.push(`ID: ${placeId}`);
+
+          results.push({
+            tag: matchedEntry ? "辞書ヒット・公式" : "ROBLOX公式取得",
+            en: enName,
+            placeId,
+            iconUrl: game.iconUrl || "",
+            sub: subParts.join(" / "),
+            isDict: Boolean(matchedEntry)
+          });
         });
       }
+
+      // 辞書ヒットを先頭に並べる
+      results.sort((a, b) => (b.isDict ? 1 : 0) - (a.isDict ? 1 : 0));
 
       if (results.length > 0) {
         renderResults(results);
@@ -634,11 +625,7 @@
         status.textContent = "一致するゲームが見つかりませんでした。別の表記か「URL / IDから取得」を試してください。";
       }
     } catch (e) {
-      if (results.length > 0) {
-        status.textContent = `${results.length}件表示中`;
-      } else {
-        status.textContent = "検索に失敗しました。少し時間をおくか「URL / IDから取得」を試してください。";
-      }
+      status.textContent = "検索に失敗しました。少し時間をおくか「URL / IDから取得」を試してください。";
     } finally {
       btn.disabled = false;
     }
