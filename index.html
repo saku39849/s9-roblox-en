@@ -32,7 +32,6 @@
     margin: 0 auto;
     padding: 0 16px;
   }
-  /* Header */
   .topbar {
     position: sticky;
     top: 0;
@@ -81,7 +80,6 @@
   }
   .maker-badge span { color: var(--blue); }
 
-  /* Hero */
   .hero {
     padding: 28px 0 22px;
     text-align: center;
@@ -103,7 +101,6 @@
     color: var(--sub);
   }
 
-  /* Tabs */
   .tabs {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -131,7 +128,6 @@
     border: 1px solid rgba(56, 189, 248, 0.35);
   }
 
-  /* Search Card */
   .card {
     background: var(--surface);
     border: 1px solid var(--line);
@@ -198,7 +194,6 @@
     border-color: var(--blue);
   }
 
-  /* Status & Results */
   .status-msg {
     font-size: 0.84rem;
     color: var(--sub);
@@ -269,7 +264,6 @@
     color: var(--green);
   }
 
-  /* S9 Community Box */
   .s9-box {
     margin-top: 28px;
     background: linear-gradient(145deg, rgba(14, 19, 31, 0.95), rgba(20, 28, 46, 0.95));
@@ -382,24 +376,24 @@
       <div id="mode-jp">
         <label class="input-label" for="jpInput">日本語のゲーム名を入力（ひらがな・カタカナ・漢字OK）</label>
         <div class="search-row">
-          <input type="text" id="jpInput" class="search-input" placeholder="例：ブロックスフルーツ、庭を育てる、フィッシュ" onkeydown="if(event.key==='Enter') searchByJapanese()">
+          <input type="text" id="jpInput" class="search-input" placeholder="例：物や人を飛ばす、ブロックスフルーツ、庭を育てる" onkeydown="if(event.key==='Enter') searchByJapanese()">
           <button class="search-btn" id="jpBtn" onclick="searchByJapanese()">変換</button>
         </div>
         <div class="chips">
+          <button class="chip" onclick="quickSearch('物や人を飛ばす')">物や人を飛ばす</button>
           <button class="chip" onclick="quickSearch('ブロックスフルーツ')">ブロックスフルーツ</button>
           <button class="chip" onclick="quickSearch('庭を育てる')">庭を育てる</button>
           <button class="chip" onclick="quickSearch('最強の戦場')">最強の戦場</button>
           <button class="chip" onclick="quickSearch('フィッシュ')">フィッシュ</button>
           <button class="chip" onclick="quickSearch('ドアーズ')">ドアーズ</button>
           <button class="chip" onclick="quickSearch('ライバル')">ライバル</button>
-          <button class="chip" onclick="quickSearch('ブレインロットを盗む')">ブレインロットを盗む</button>
         </div>
       </div>
 
       <div id="mode-url" style="display:none;">
         <label class="input-label" for="urlInput">RobloxゲームのURL または Place ID を貼り付け</label>
         <div class="search-row">
-          <input type="text" id="urlInput" class="search-input" placeholder="https://www.roblox.com/ja/games/2753915549/..." onkeydown="if(event.key==='Enter') searchByUrl()">
+          <input type="text" id="urlInput" class="search-input" placeholder="https://www.roblox.com/ja/games/6961824067/..." onkeydown="if(event.key==='Enter') searchByUrl()">
           <button class="search-btn" id="urlBtn" onclick="searchByUrl()">取得</button>
         </div>
       </div>
@@ -408,7 +402,6 @@
     <div class="status-msg" id="statusMsg"></div>
     <div class="result-list" id="resultList"></div>
 
-    <!-- S9 Community Promotion -->
     <section class="s9-box">
       <div class="s9-head">
         <img src="logo.png" alt="saku ロゴ" class="s9-logo" onerror="this.style.display='none'">
@@ -432,8 +425,8 @@
   </main>
 
 <script>
-  // 人気ゲーム即変換辞書（通信待ちゼロで正確な英語表記を返す）
   const LOCAL_DICT = [
+    { jp: ["物や人を飛ばす", "ものやひとをとばす", "フリングシングスアンドピープル", "FTAP"], en: "Fling Things and People", note: "物理・投げ飛ばしアクション" },
     { jp: ["ブロックスフルーツ", "ぶろっくすふるーつ", "ブロフル", "ぶろふる"], en: "Blox Fruits", note: "人気アクションRPG" },
     { jp: ["庭を育てる", "にわをそだてる", "グロウアガーデン", "ぐろうあがーでん"], en: "Grow a Garden", note: "農場・育成シミュレーター" },
     { jp: ["ブレインロットを盗む", "ぶれいんろっとをぬすむ", "スティールアブレインロット"], en: "Steal a Brainrot", note: "対戦・収集ゲーム" },
@@ -453,7 +446,7 @@
     { jp: ["アーセナル", "あーせなる"], en: "Arsenal", note: "FPS" },
     { jp: ["自然災害サバイバル", "しぜんさいがいさばいばる"], en: "Natural Disaster Survival", note: "サバイバル" },
     { jp: ["タワーオブヘル", "たわーおぶへる"], en: "Tower of Hell", note: "アスレチック" },
-    { jp: ["ブルーツフルーツ", "キングレガシー", "きんぐれがしー"], en: "King Legacy", note: "海賊アクション" },
+    { jp: ["キングレガシー", "きんぐれがしー"], en: "King Legacy", note: "海賊アクション" },
     { jp: ["アニメディフェンダーズ", "あにめでぃふぇんだーず"], en: "Anime Defenders", note: "タワーディフェンス" },
     { jp: ["アニメヴァンガード", "あにめゔぁんがーど"], en: "Anime Vanguards", note: "タワーディフェンス" },
     { jp: ["99日", "森で99夜", "もりで99や"], en: "99 Nights in the Forest", note: "サバイバルホラー" },
@@ -520,20 +513,6 @@
     });
   }
 
-  async function fetchJsonWithProxy(targetUrl) {
-    const proxies = [
-      "https://corsproxy.io/?" + encodeURIComponent(targetUrl),
-      "https://api.allorigins.win/raw?url=" + encodeURIComponent(targetUrl)
-    ];
-    for (const url of proxies) {
-      try {
-        const res = await fetch(url);
-        if (res.ok) return await res.json();
-      } catch (e) {}
-    }
-    throw new Error("fetch failed");
-  }
-
   async function searchByJapanese() {
     const raw = document.getElementById("jpInput").value.trim();
     const status = document.getElementById("statusMsg");
@@ -546,7 +525,6 @@
     const q = normalizeText(raw);
     const results = [];
 
-    // 1. 内蔵辞書から一致検索
     LOCAL_DICT.forEach(entry => {
       const hit = entry.jp.some(alias => {
         const a = normalizeText(alias);
@@ -570,62 +548,39 @@
       document.getElementById("resultList").innerHTML = "";
     }
 
-    // 2. Roblox公式検索API + 英語版ゲーム詳細API
     btn.disabled = true;
     try {
-      const sessionId = "s9-" + Date.now();
-      const searchUrl = `https://apis.roblox.com/search-api/omni-search?searchQuery=${encodeURIComponent(raw)}&pageType=all&sessionId=${sessionId}`;
-      const searchData = await fetchJsonWithProxy(searchUrl);
+      const res = await fetch(`/api/search?q=${encodeURIComponent(raw)}`);
+      if (!res.ok) throw new Error("api error");
+      const data = await res.json();
 
-      const universeIds = [];
-      const jpMap = {};
-
-      if (searchData && Array.isArray(searchData.searchResults)) {
-        searchData.searchResults.forEach(group => {
-          if (Array.isArray(group.contents)) {
-            group.contents.forEach(g => {
-              if (g.universeId && !jpMap[g.universeId]) {
-                universeIds.push(g.universeId);
-                jpMap[g.universeId] = g.name || raw;
-              }
+      if (Array.isArray(data.games)) {
+        data.games.forEach(game => {
+          const enName = game.name;
+          if (!enName) return;
+          const already = results.some(r => r.en.toLowerCase() === enName.toLowerCase());
+          if (!already) {
+            results.push({
+              tag: "ROBLOX公式取得",
+              en: enName,
+              sub: `検索ヒット: ${(data.jpMap && data.jpMap[game.id]) || raw} / ID: ${game.rootPlaceId || game.id}`,
+              isDict: false
             });
           }
         });
-      }
-
-      const topIds = universeIds.slice(0, 8);
-      if (topIds.length > 0) {
-        const detailUrl = `https://games.roblox.com/v1/games?universeIds=${topIds.join(",")}`;
-        const detailData = await fetchJsonWithProxy(detailUrl);
-
-        if (detailData && Array.isArray(detailData.data)) {
-          detailData.data.forEach(game => {
-            const enName = game.name;
-            if (!enName) return;
-            const already = results.some(r => r.en.toLowerCase() === enName.toLowerCase());
-            if (!already) {
-              results.push({
-                tag: "ROBLOX公式取得",
-                en: enName,
-                sub: `検索結果: ${jpMap[game.id] || raw} / ID: ${game.rootPlaceId || game.id}`,
-                isDict: false
-              });
-            }
-          });
-        }
       }
 
       if (results.length > 0) {
         renderResults(results);
         status.textContent = `${results.length}件の英語タイトルを表示中（タップでコピー）`;
       } else {
-        status.textContent = "一致するゲームが見つかりませんでした。別の言い方やURL/ID検索を試してください。";
+        status.textContent = "一致するゲームが見つかりませんでした。別の表記か「URL / IDから取得」を試してください。";
       }
     } catch (e) {
       if (results.length > 0) {
         status.textContent = `${results.length}件の英語タイトルを表示中（タップでコピー）`;
       } else {
-        status.textContent = "外部検索の通信が混み合っています。別の表記か「URL / IDから取得」を試してください。";
+        status.textContent = "検索に失敗しました。少し時間をおくか「URL / IDから取得」を試してください。";
       }
     } finally {
       btn.disabled = false;
@@ -649,13 +604,10 @@
     document.getElementById("resultList").innerHTML = "";
 
     try {
-      const uniUrl = `https://apis.roblox.com/universes/v1/places/${placeId}/universe`;
-      const uniData = await fetchJsonWithProxy(uniUrl);
-      if (!uniData || !uniData.universeId) throw new Error("no universe");
-
-      const detailUrl = `https://games.roblox.com/v1/games?universeIds=${uniData.universeId}`;
-      const detailData = await fetchJsonWithProxy(detailUrl);
-      const game = detailData && detailData.data && detailData.data[0];
+      const res = await fetch(`/api/search?placeId=${encodeURIComponent(placeId)}`);
+      if (!res.ok) throw new Error("api error");
+      const data = await res.json();
+      const game = data.games && data.games[0];
 
       if (game && game.name) {
         renderResults([{
