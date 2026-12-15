@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>S9 ROBLOX EN | 日本語→英語ゲーム名変換</title>
+<style>
+  :root {
+    --bg: #07090e;
+    --surface: #0e131f;
+    --surface2: #141c2e;
+    --line: #1e293b;
+    --blue: #38bdf8;
+    --red: #f43f5e;
+    --green: #10b981;
+    --text: #f8fafc;
+    --sub: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    padding-bottom: 48px;
+    background-image:
+      radial-gradient(circle at 12% 0%, rgba(56, 189, 248, 0.15), transparent 40%),
+      radial-gradient(circle at 88% 15%, rgba(244, 63, 94, 0.13), transparent 40%);
+  }
+  .wrap {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+  /* Header */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(7, 9, 14, 0.88);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-inner {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 11px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+  .brand-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid rgba(56, 189, 248, 0.5);
+  }
+  .brand {
+    font-weight: 900;
+    font-size: 1.05rem;
+    letter-spacing: 1.5px;
+    background: linear-gradient(90deg, var(--blue), var(--red));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .maker-badge {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: var(--sub);
+    border: 1px solid var(--line);
+    background: var(--surface);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .maker-badge span { color: var(--blue); }
+
+  /* Hero */
+  .hero {
+    padding: 28px 0 22px;
+    text-align: center;
+  }
+  .code-label {
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--red);
+    margin-bottom: 4px;
+  }
+  .hero h1 {
+    font-size: 1.55rem;
+    font-weight: 900;
+    margin-bottom: 8px;
+  }
+  .hero p {
+    font-size: 0.86rem;
+    color: var(--sub);
+  }
+
+  /* Tabs */
+  .tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 6px;
+    border-radius: 12px;
+    margin-bottom: 14px;
+  }
+  .tab-btn {
+    border: none;
+    background: transparent;
+    color: var(--sub);
+    font-weight: 800;
+    font-size: 0.85rem;
+    padding: 10px 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .tab-btn.active {
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(244, 63, 94, 0.2));
+    color: var(--text);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+  }
+
+  /* Search Card */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 18px;
+  }
+  .input-label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--blue);
+    margin-bottom: 8px;
+  }
+  .search-row {
+    display: flex;
+    gap: 8px;
+  }
+  .search-input {
+    flex: 1;
+    min-width: 0;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 14px;
+    color: var(--text);
+    font-size: 0.95rem;
+    outline: none;
+  }
+  .search-input:focus {
+    border-color: var(--blue);
+  }
+  .search-btn {
+    background: linear-gradient(135deg, var(--blue), var(--red));
+    border: none;
+    border-radius: 10px;
+    padding: 0 18px;
+    color: #fff;
+    font-weight: 900;
+    font-size: 0.9rem;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .search-btn:disabled {
+    opacity: 0.6;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+  }
+  .chip {
+    background: var(--surface2);
+    border: 1px solid var(--line);
+    color: var(--sub);
+    font-size: 0.76rem;
+    padding: 5px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .chip:hover {
+    color: var(--text);
+    border-color: var(--blue);
+  }
+
+  /* Status & Results */
+  .status-msg {
+    font-size: 0.84rem;
+    color: var(--sub);
+    margin-bottom: 10px;
+    min-height: 20px;
+  }
+  .result-list {
+    display: grid;
+    gap: 10px;
+  }
+  .result-item {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--blue);
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .result-item.dict-hit {
+    border-left-color: var(--red);
+  }
+  .res-meta {
+    min-width: 0;
+    flex: 1;
+  }
+  .res-tag {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: rgba(56, 189, 248, 0.12);
+    color: var(--blue);
+    margin-bottom: 4px;
+  }
+  .dict-hit .res-tag {
+    background: rgba(244, 63, 94, 0.14);
+    color: var(--red);
+  }
+  .res-en {
+    font-size: 1.05rem;
+    font-weight: 900;
+    color: var(--text);
+    word-break: break-word;
+  }
+  .res-jp {
+    font-size: 0.8rem;
+    color: var(--sub);
+    margin-top: 2px;
+  }
+  .copy-btn {
+    background: var(--surface2);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    color: var(--blue);
+    font-weight: 800;
+    font-size: 0.8rem;
+    padding: 9px 14px;
+    border-radius: 9px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .copy-btn.copied {
+    background: rgba(16, 185, 129, 0.16);
+    border-color: var(--green);
+    color: var(--green);
+  }
+
+  /* S9 Community Box */
+  .s9-box {
+    margin-top: 28px;
+    background: linear-gradient(145deg, rgba(14, 19, 31, 0.95), rgba(20, 28, 46, 0.95));
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    border-radius: 16px;
+    padding: 20px 18px;
+    position: relative;
+    overflow: hidden;
+  }
+  .s9-box::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--blue), var(--red));
+  }
+  .s9-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .s9-logo {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 0 18px rgba(56, 189, 248, 0.25);
+  }
+  .s9-sub {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: var(--red);
+  }
+  .s9-title {
+    font-size: 1.1rem;
+    font-weight: 900;
+  }
+  .s9-desc {
+    font-size: 0.86rem;
+    color: var(--sub);
+    margin-bottom: 16px;
+  }
+  .s9-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  @media (max-width: 480px) {
+    .s9-actions { grid-template-columns: 1fr; }
+  }
+  .btn-primary {
+    display: block;
+    text-align: center;
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 0.86rem;
+    color: #fff;
+    text-decoration: none;
+    background: linear-gradient(135deg, var(--blue), var(--red));
+  }
+  .btn-secondary {
+    display: block;
+    text-align: center;
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 0.86rem;
+    color: var(--text);
+    text-decoration: none;
+    background: var(--bg);
+    border: 1px solid var(--line);
+  }
+  .footer {
+    text-align: center;
+    margin-top: 26px;
+    font-size: 0.76rem;
+    color: var(--sub);
+  }
+</style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-wrap" href="https://s9-community.vercel.app/" target="_blank" rel="noopener">
+        <img src="logo.png" alt="S9" class="brand-icon" onerror="this.style.display='none'">
+        <div class="brand">S9 ROBLOX EN</div>
+      </a>
+      <div class="maker-badge">自作ツール by <span>saku</span></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="code-label">// S9 UTILITY TOOL</div>
+      <h1>ロブロックス英語名変換</h1>
+      <p>日本語のゲーム名・URL・IDから本来の英語タイトルを取得してワンタップコピー</p>
+    </section>
+
+    <div class="tabs">
+      <button class="tab-btn active" id="tab-jp" onclick="switchMode('jp')">日本語名から変換</button>
+      <button class="tab-btn" id="tab-url" onclick="switchMode('url')">URL / IDから取得</button>
+    </div>
+
+    <div class="card">
+      <div id="mode-jp">
+        <label class="input-label" for="jpInput">日本語のゲーム名を入力（ひらがな・カタカナ・漢字OK）</label>
+        <div class="search-row">
+          <input type="text" id="jpInput" class="search-input" placeholder="例：ブロックスフルーツ、庭を育てる、フィッシュ" onkeydown="if(event.key==='Enter') searchByJapanese()">
+          <button class="search-btn" id="jpBtn" onclick="searchByJapanese()">変換</button>
+        </div>
+        <div class="chips">
+          <button class="chip" onclick="quickSearch('ブロックスフルーツ')">ブロックスフルーツ</button>
+          <button class="chip" onclick="quickSearch('庭を育てる')">庭を育てる</button>
+          <button class="chip" onclick="quickSearch('最強の戦場')">最強の戦場</button>
+          <button class="chip" onclick="quickSearch('フィッシュ')">フィッシュ</button>
+          <button class="chip" onclick="quickSearch('ドアーズ')">ドアーズ</button>
+          <button class="chip" onclick="quickSearch('ライバル')">ライバル</button>
+          <button class="chip" onclick="quickSearch('ブレインロットを盗む')">ブレインロットを盗む</button>
+        </div>
+      </div>
+
+      <div id="mode-url" style="display:none;">
+        <label class="input-label" for="urlInput">RobloxゲームのURL または Place ID を貼り付け</label>
+        <div class="search-row">
+          <input type="text" id="urlInput" class="search-input" placeholder="https://www.roblox.com/ja/games/2753915549/..." onkeydown="if(event.key==='Enter') searchByUrl()">
+          <button class="search-btn" id="urlBtn" onclick="searchByUrl()">取得</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="status-msg" id="statusMsg"></div>
+    <div class="result-list" id="resultList"></div>
+
+    <!-- S9 Community Promotion -->
+    <section class="s9-box">
+      <div class="s9-head">
+        <img src="logo.png" alt="saku ロゴ" class="s9-logo" onerror="this.style.display='none'">
+        <div>
+          <div class="s9-sub">CREATED BY SAKU // S9 COMMUNITY</div>
+          <div class="s9-title">S9 公式コミュニティ</div>
+        </div>
+      </div>
+      <p class="s9-desc">
+        このツールは <strong>saku</strong> が自作・運営しています。コミュニティ「S9」では、ロブロックス雑談・スクリプト検索案内・Delta / Jr(QT) 無料キーサポート・サイト制作などを行っています。
+      </p>
+      <div class="s9-actions">
+        <a class="btn-primary" href="https://s9-community.vercel.app/" target="_blank" rel="noopener">S9 公式ページを見る</a>
+        <a class="btn-secondary" href="https://line.me/ti/g2/e8Sc4nUCbH5kzexZLSplmjF9kUQpNjAjLXmJKw?utm_source=invitation&utm_medium=link_copy&utm_campaign=default" target="_blank" rel="noopener">オプチャに参加する</a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      Created by saku | S9 Portal (s9-community.vercel.app)
+    </footer>
+  </main>
+
+<script>
+  // 人気ゲーム即変換辞書（通信待ちゼロで正確な英語表記を返す）
+  const LOCAL_DICT = [
+    { jp: ["ブロックスフルーツ", "ぶろっくすふるーつ", "ブロフル", "ぶろふる"], en: "Blox Fruits", note: "人気アクションRPG" },
+    { jp: ["庭を育てる", "にわをそだてる", "グロウアガーデン", "ぐろうあがーでん"], en: "Grow a Garden", note: "農場・育成シミュレーター" },
+    { jp: ["ブレインロットを盗む", "ぶれいんろっとをぬすむ", "スティールアブレインロット"], en: "Steal a Brainrot", note: "対戦・収集ゲーム" },
+    { jp: ["最強の戦場", "さいきょうのせんじょう", "ストロンゲストバトルグラウンド"], en: "The Strongest Battlegrounds", note: "対戦アクション" },
+    { jp: ["フィッシュ", "ふぃっしゅ", "釣り"], en: "Fisch", note: "釣りアドベンチャー" },
+    { jp: ["ドアーズ", "どあーず"], en: "DOORS", note: "ホラー脱出" },
+    { jp: ["ライバル", "らいばる", "ライバルズ"], en: "RIVALS", note: "FPS対戦" },
+    { jp: ["ペットシミュレーター99", "ぺっとしみゅれーたー99", "ペトシミュ99", "ペットシミュレーター"], en: "Pet Simulator 99", note: "ペット育成" },
+    { jp: ["ペットゴー", "ぺっとごー"], en: "PETS GO!", note: "ロール・収集" },
+    { jp: ["ベッドウォーズ", "べっどうぉーず"], en: "BedWars", note: "PvPチーム戦" },
+    { jp: ["マーダーミステリー2", "まーだーみすてりー2", "MM2"], en: "Murder Mystery 2", note: "人狼・サバイバル" },
+    { jp: ["アダプトミー", "あだぷとみー", "私を採用して"], en: "Adopt Me!", note: "ペット・ロールプレイ" },
+    { jp: ["ブルックヘブン", "ぶるっくへぶん"], en: "Brookhaven RP", note: "街ロールプレイ" },
+    { jp: ["ドレス トゥ インプレス", "どれすといんぷれす", "DTI"], en: "Dress To Impress", note: "ファッション対戦" },
+    { jp: ["ブレードボール", "ぶれーどぼーる"], en: "Blade Ball", note: "反射アクション" },
+    { jp: ["ブルーロック ライバルズ", "ぶるーろっくらいばるず", "ブルーロック"], en: "Blue Lock: Rivals", note: "サッカー対戦" },
+    { jp: ["アーセナル", "あーせなる"], en: "Arsenal", note: "FPS" },
+    { jp: ["自然災害サバイバル", "しぜんさいがいさばいばる"], en: "Natural Disaster Survival", note: "サバイバル" },
+    { jp: ["タワーオブヘル", "たわーおぶへる"], en: "Tower of Hell", note: "アスレチック" },
+    { jp: ["ブルーツフルーツ", "キングレガシー", "きんぐれがしー"], en: "King Legacy", note: "海賊アクション" },
+    { jp: ["アニメディフェンダーズ", "あにめでぃふぇんだーず"], en: "Anime Defenders", note: "タワーディフェンス" },
+    { jp: ["アニメヴァンガード", "あにめゔぁんがーど"], en: "Anime Vanguards", note: "タワーディフェンス" },
+    { jp: ["99日", "森で99夜", "もりで99や"], en: "99 Nights in the Forest", note: "サバイバルホラー" },
+    { jp: ["デッドレイル", "でっどれいる", "死の鉄道"], en: "Dead Rails", note: "サバイバル" },
+    { jp: ["フォースケン", "ふぉーすけん"], en: "Forsaken", note: "非対称ホラー" }
+  ];
+
+  function switchMode(mode) {
+    document.getElementById("mode-jp").style.display = mode === "jp" ? "block" : "none";
+    document.getElementById("mode-url").style.display = mode === "url" ? "block" : "none";
+    document.getElementById("tab-jp").classList.toggle("active", mode === "jp");
+    document.getElementById("tab-url").classList.toggle("active", mode === "url");
+    document.getElementById("statusMsg").textContent = "";
+    document.getElementById("resultList").innerHTML = "";
+  }
+
+  function quickSearch(word) {
+    document.getElementById("jpInput").value = word;
+    searchByJapanese();
+  }
+
+  function normalizeText(str) {
+    return str.toLowerCase().replace(/\s+/g, "").trim();
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function copyName(btn, text) {
+    navigator.clipboard.writeText(text).then(() => {
+      const orig = btn.textContent;
+      btn.textContent = "コピー完了";
+      btn.classList.add("copied");
+      setTimeout(() => {
+        btn.textContent = orig;
+        btn.classList.remove("copied");
+      }, 1400);
+    });
+  }
+
+  function renderResults(items) {
+    const list = document.getElementById("resultList");
+    list.innerHTML = "";
+    items.forEach(item => {
+      const div = document.createElement("div");
+      div.className = "result-item" + (item.isDict ? " dict-hit" : "");
+      div.innerHTML = `
+        <div class="res-meta">
+          <span class="res-tag">${escapeHtml(item.tag)}</span>
+          <div class="res-en">${escapeHtml(item.en)}</div>
+          <div class="res-jp">${escapeHtml(item.sub)}</div>
+        </div>
+        <button class="copy-btn">コピー</button>
+      `;
+      div.querySelector(".copy-btn").addEventListener("click", function() {
+        copyName(this, item.en);
+      });
+      list.appendChild(div);
+    });
+  }
+
+  async function fetchJsonWithProxy(targetUrl) {
+    const proxies = [
+      "https://corsproxy.io/?" + encodeURIComponent(targetUrl),
+      "https://api.allorigins.win/raw?url=" + encodeURIComponent(targetUrl)
+    ];
+    for (const url of proxies) {
+      try {
+        const res = await fetch(url);
+        if (res.ok) return await res.json();
+      } catch (e) {}
+    }
+    throw new Error("fetch failed");
+  }
+
+  async function searchByJapanese() {
+    const raw = document.getElementById("jpInput").value.trim();
+    const status = document.getElementById("statusMsg");
+    const btn = document.getElementById("jpBtn");
+    if (!raw) {
+      status.textContent = "日本語のゲーム名を入力してください。";
+      return;
+    }
+
+    const q = normalizeText(raw);
+    const results = [];
+
+    // 1. 内蔵辞書から一致検索
+    LOCAL_DICT.forEach(entry => {
+      const hit = entry.jp.some(alias => {
+        const a = normalizeText(alias);
+        return a.includes(q) || q.includes(a);
+      });
+      if (hit) {
+        results.push({
+          tag: "即変換ヒット",
+          en: entry.en,
+          sub: `${entry.jp[0]}（${entry.note}）`,
+          isDict: true
+        });
+      }
+    });
+
+    if (results.length > 0) {
+      renderResults(results);
+      status.textContent = `${results.length}件の英語表記が見つかりました（Roblox公式検索も同時照会中...）`;
+    } else {
+      status.textContent = "Roblox公式データベースから検索中...";
+      document.getElementById("resultList").innerHTML = "";
+    }
+
+    // 2. Roblox公式検索API + 英語版ゲーム詳細API
+    btn.disabled = true;
+    try {
+      const sessionId = "s9-" + Date.now();
+      const searchUrl = `https://apis.roblox.com/search-api/omni-search?searchQuery=${encodeURIComponent(raw)}&pageType=all&sessionId=${sessionId}`;
+      const searchData = await fetchJsonWithProxy(searchUrl);
+
+      const universeIds = [];
+      const jpMap = {};
+
+      if (searchData && Array.isArray(searchData.searchResults)) {
+        searchData.searchResults.forEach(group => {
+          if (Array.isArray(group.contents)) {
+            group.contents.forEach(g => {
+              if (g.universeId && !jpMap[g.universeId]) {
+                universeIds.push(g.universeId);
+                jpMap[g.universeId] = g.name || raw;
+              }
+            });
+          }
+        });
+      }
+
+      const topIds = universeIds.slice(0, 8);
+      if (topIds.length > 0) {
+        const detailUrl = `https://games.roblox.com/v1/games?universeIds=${topIds.join(",")}`;
+        const detailData = await fetchJsonWithProxy(detailUrl);
+
+        if (detailData && Array.isArray(detailData.data)) {
+          detailData.data.forEach(game => {
+            const enName = game.name;
+            if (!enName) return;
+            const already = results.some(r => r.en.toLowerCase() === enName.toLowerCase());
+            if (!already) {
+              results.push({
+                tag: "ROBLOX公式取得",
+                en: enName,
+                sub: `検索結果: ${jpMap[game.id] || raw} / ID: ${game.rootPlaceId || game.id}`,
+                isDict: false
+              });
+            }
+          });
+        }
+      }
+
+      if (results.length > 0) {
+        renderResults(results);
+        status.textContent = `${results.length}件の英語タイトルを表示中（タップでコピー）`;
+      } else {
+        status.textContent = "一致するゲームが見つかりませんでした。別の言い方やURL/ID検索を試してください。";
+      }
+    } catch (e) {
+      if (results.length > 0) {
+        status.textContent = `${results.length}件の英語タイトルを表示中（タップでコピー）`;
+      } else {
+        status.textContent = "外部検索の通信が混み合っています。別の表記か「URL / IDから取得」を試してください。";
+      }
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  async function searchByUrl() {
+    const raw = document.getElementById("urlInput").value.trim();
+    const status = document.getElementById("statusMsg");
+    const btn = document.getElementById("urlBtn");
+
+    const match = raw.match(/(\d{5,})/);
+    if (!match) {
+      status.textContent = "URLまたは数字のPlace IDを正しく貼り付けてください。";
+      return;
+    }
+
+    const placeId = match[1];
+    btn.disabled = true;
+    status.textContent = "Place IDから公式の英語ゲーム名を取得中...";
+    document.getElementById("resultList").innerHTML = "";
+
+    try {
+      const uniUrl = `https://apis.roblox.com/universes/v1/places/${placeId}/universe`;
+      const uniData = await fetchJsonWithProxy(uniUrl);
+      if (!uniData || !uniData.universeId) throw new Error("no universe");
+
+      const detailUrl = `https://games.roblox.com/v1/games?universeIds=${uniData.universeId}`;
+      const detailData = await fetchJsonWithProxy(detailUrl);
+      const game = detailData && detailData.data && detailData.data[0];
+
+      if (game && game.name) {
+        renderResults([{
+          tag: "公式英語タイトル",
+          en: game.name,
+          sub: `Place ID: ${placeId} / 制作: ${game.creator ? game.creator.name : "Roblox"}`,
+          isDict: true
+        }]);
+        status.textContent = "英語タイトルを取得しました！「コピー」でそのまま使えます。";
+      } else {
+        status.textContent = "ゲーム情報を取得できませんでした。IDを確認してください。";
+      }
+    } catch (e) {
+      status.textContent = "取得に失敗しました。URL・IDが公開中のゲームか確認してください。";
+    } finally {
+      btn.disabled = false;
+    }
+  }
+</script>
+</body>
+</html>
