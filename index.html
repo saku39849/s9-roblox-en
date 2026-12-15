@@ -202,21 +202,42 @@
   }
   .result-list {
     display: grid;
-    gap: 10px;
+    gap: 12px;
   }
   .result-item {
     background: var(--surface);
     border: 1px solid var(--line);
     border-left: 3px solid var(--blue);
-    border-radius: 12px;
-    padding: 14px;
+    border-radius: 14px;
+    padding: 13px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
     gap: 12px;
   }
   .result-item.dict-hit {
     border-left-color: var(--red);
+  }
+  .game-thumb {
+    width: 68px;
+    height: 68px;
+    border-radius: 12px;
+    object-fit: cover;
+    background: var(--surface2);
+    border: 1px solid var(--line);
+    flex-shrink: 0;
+  }
+  .thumb-placeholder {
+    width: 68px;
+    height: 68px;
+    border-radius: 12px;
+    background: var(--surface2);
+    border: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    color: var(--sub);
+    flex-shrink: 0;
   }
   .res-meta {
     min-width: 0;
@@ -230,31 +251,37 @@
     border-radius: 6px;
     background: rgba(56, 189, 248, 0.12);
     color: var(--blue);
-    margin-bottom: 4px;
+    margin-bottom: 3px;
   }
   .dict-hit .res-tag {
     background: rgba(244, 63, 94, 0.14);
     color: var(--red);
   }
   .res-en {
-    font-size: 1.05rem;
+    font-size: 1.02rem;
     font-weight: 900;
     color: var(--text);
     word-break: break-word;
   }
   .res-jp {
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     color: var(--sub);
     margin-top: 2px;
   }
+  .res-btns {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex-shrink: 0;
+  }
   .copy-btn {
     background: var(--surface2);
-    border: 1px solid rgba(56, 189, 248, 0.4);
+    border: 1px solid rgba(56, 189, 248, 0.45);
     color: var(--blue);
     font-weight: 800;
-    font-size: 0.8rem;
-    padding: 9px 14px;
-    border-radius: 9px;
+    font-size: 0.78rem;
+    padding: 7px 12px;
+    border-radius: 8px;
     cursor: pointer;
     white-space: nowrap;
   }
@@ -262,6 +289,20 @@
     background: rgba(16, 185, 129, 0.16);
     border-color: var(--green);
     color: var(--green);
+  }
+  .page-link {
+    text-align: center;
+    font-size: 0.72rem;
+    color: var(--sub);
+    text-decoration: none;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 5px 8px;
+    background: var(--bg);
+  }
+  .page-link:hover {
+    color: var(--text);
+    border-color: var(--sub);
   }
 
   .s9-box {
@@ -364,7 +405,7 @@
     <section class="hero">
       <div class="code-label">// S9 UTILITY TOOL</div>
       <h1>ロブロックス英語名変換</h1>
-      <p>日本語のゲーム名・URL・IDから本来の英語タイトルを取得してワンタップコピー</p>
+      <p>画像・制作者・同接数で確認しながら英語タイトルを取得＆ワンタップコピー</p>
     </section>
 
     <div class="tabs">
@@ -426,32 +467,14 @@
 
 <script>
   const LOCAL_DICT = [
-    { jp: ["物や人を飛ばす", "ものやひとをとばす", "フリングシングスアンドピープル", "FTAP"], en: "Fling Things and People", note: "物理・投げ飛ばしアクション" },
-    { jp: ["ブロックスフルーツ", "ぶろっくすふるーつ", "ブロフル", "ぶろふる"], en: "Blox Fruits", note: "人気アクションRPG" },
-    { jp: ["庭を育てる", "にわをそだてる", "グロウアガーデン", "ぐろうあがーでん"], en: "Grow a Garden", note: "農場・育成シミュレーター" },
-    { jp: ["ブレインロットを盗む", "ぶれいんろっとをぬすむ", "スティールアブレインロット"], en: "Steal a Brainrot", note: "対戦・収集ゲーム" },
-    { jp: ["最強の戦場", "さいきょうのせんじょう", "ストロンゲストバトルグラウンド"], en: "The Strongest Battlegrounds", note: "対戦アクション" },
-    { jp: ["フィッシュ", "ふぃっしゅ", "釣り"], en: "Fisch", note: "釣りアドベンチャー" },
-    { jp: ["ドアーズ", "どあーず"], en: "DOORS", note: "ホラー脱出" },
-    { jp: ["ライバル", "らいばる", "ライバルズ"], en: "RIVALS", note: "FPS対戦" },
-    { jp: ["ペットシミュレーター99", "ぺっとしみゅれーたー99", "ペトシミュ99", "ペットシミュレーター"], en: "Pet Simulator 99", note: "ペット育成" },
-    { jp: ["ペットゴー", "ぺっとごー"], en: "PETS GO!", note: "ロール・収集" },
-    { jp: ["ベッドウォーズ", "べっどうぉーず"], en: "BedWars", note: "PvPチーム戦" },
-    { jp: ["マーダーミステリー2", "まーだーみすてりー2", "MM2"], en: "Murder Mystery 2", note: "人狼・サバイバル" },
-    { jp: ["アダプトミー", "あだぷとみー", "私を採用して"], en: "Adopt Me!", note: "ペット・ロールプレイ" },
-    { jp: ["ブルックヘブン", "ぶるっくへぶん"], en: "Brookhaven RP", note: "街ロールプレイ" },
-    { jp: ["ドレス トゥ インプレス", "どれすといんぷれす", "DTI"], en: "Dress To Impress", note: "ファッション対戦" },
-    { jp: ["ブレードボール", "ぶれーどぼーる"], en: "Blade Ball", note: "反射アクション" },
-    { jp: ["ブルーロック ライバルズ", "ぶるーろっくらいばるず", "ブルーロック"], en: "Blue Lock: Rivals", note: "サッカー対戦" },
-    { jp: ["アーセナル", "あーせなる"], en: "Arsenal", note: "FPS" },
-    { jp: ["自然災害サバイバル", "しぜんさいがいさばいばる"], en: "Natural Disaster Survival", note: "サバイバル" },
-    { jp: ["タワーオブヘル", "たわーおぶへる"], en: "Tower of Hell", note: "アスレチック" },
-    { jp: ["キングレガシー", "きんぐれがしー"], en: "King Legacy", note: "海賊アクション" },
-    { jp: ["アニメディフェンダーズ", "あにめでぃふぇんだーず"], en: "Anime Defenders", note: "タワーディフェンス" },
-    { jp: ["アニメヴァンガード", "あにめゔぁんがーど"], en: "Anime Vanguards", note: "タワーディフェンス" },
-    { jp: ["99日", "森で99夜", "もりで99や"], en: "99 Nights in the Forest", note: "サバイバルホラー" },
-    { jp: ["デッドレイル", "でっどれいる", "死の鉄道"], en: "Dead Rails", note: "サバイバル" },
-    { jp: ["フォースケン", "ふぉーすけん"], en: "Forsaken", note: "非対称ホラー" }
+    { jp: ["物や人を飛ばす", "ものやひとをとばす", "フリングシングスアンドピープル", "FTAP"], en: "Fling Things and People", placeId: "6961824067", note: "物理・投げ飛ばしアクション" },
+    { jp: ["ブロックスフルーツ", "ぶろっくすふるーつ", "ブロフル", "ぶろふる"], en: "Blox Fruits", placeId: "2753915549", note: "人気アクションRPG" },
+    { jp: ["庭を育てる", "にわをそだてる", "グロウアガーデン", "ぐろうあがーでん"], en: "Grow a Garden", placeId: "126884695634066", note: "農場・育成シミュレーター" },
+    { jp: ["ブレインロットを盗む", "ぶれいんろっとをぬすむ", "スティールアブレインロット"], en: "Steal a Brainrot", placeId: "109983668079237", note: "対戦・収集ゲーム" },
+    { jp: ["最強の戦場", "さいきょうのせんじょう", "ストロンゲストバトルグラウンド"], en: "The Strongest Battlegrounds", placeId: "10449761463", note: "対戦アクション" },
+    { jp: ["フィッシュ", "ふぃっしゅ", "釣り"], en: "Fisch", placeId: "16732694052", note: "釣りアドベンチャー" },
+    { jp: ["ドアーズ", "どあーず"], en: "DOORS", placeId: "6516141723", note: "ホラー脱出" },
+    { jp: ["ライバル", "らいばる", "ライバルズ"], en: "RIVALS", placeId: "17625359962", note: "FPS対戦" }
   ];
 
   function switchMode(mode) {
@@ -492,19 +515,38 @@
     });
   }
 
+  function formatPlaying(num) {
+    if (typeof num !== "number") return "";
+    if (num >= 10000) return `${(num / 10000).toFixed(1)}万人プレイ中`;
+    return `${num.toLocaleString()}人プレイ中`;
+  }
+
   function renderResults(items) {
     const list = document.getElementById("resultList");
     list.innerHTML = "";
     items.forEach(item => {
       const div = document.createElement("div");
       div.className = "result-item" + (item.isDict ? " dict-hit" : "");
+
+      const thumbHtml = item.iconUrl
+        ? `<img src="${escapeHtml(item.iconUrl)}" alt="${escapeHtml(item.en)}" class="game-thumb" onerror="this.outerHTML='<div class=\\'thumb-placeholder\\'>NO IMG</div>'">`
+        : `<div class="thumb-placeholder">NO IMG</div>`;
+
+      const pageBtnHtml = item.placeId
+        ? `<a class="page-link" href="https://www.roblox.com/games/${escapeHtml(item.placeId)}" target="_blank" rel="noopener">Roblox開く</a>`
+        : "";
+
       div.innerHTML = `
+        ${thumbHtml}
         <div class="res-meta">
           <span class="res-tag">${escapeHtml(item.tag)}</span>
           <div class="res-en">${escapeHtml(item.en)}</div>
           <div class="res-jp">${escapeHtml(item.sub)}</div>
         </div>
-        <button class="copy-btn">コピー</button>
+        <div class="res-btns">
+          <button class="copy-btn">コピー</button>
+          ${pageBtnHtml}
+        </div>
       `;
       div.querySelector(".copy-btn").addEventListener("click", function() {
         copyName(this, item.en);
@@ -534,7 +576,9 @@
         results.push({
           tag: "即変換ヒット",
           en: entry.en,
-          sub: `${entry.jp[0]}（${entry.note}）`,
+          placeId: entry.placeId || "",
+          iconUrl: "",
+          sub: `${entry.jp[0]} / ${entry.note}`,
           isDict: true
         });
       }
@@ -542,9 +586,9 @@
 
     if (results.length > 0) {
       renderResults(results);
-      status.textContent = `${results.length}件の英語表記が見つかりました（Roblox公式検索も同時照会中...）`;
+      status.textContent = `${results.length}件ヒット（画像・公式検索結果を取得中...）`;
     } else {
-      status.textContent = "Roblox公式データベースから検索中...";
+      status.textContent = "画像・英語タイトルを検索中...";
       document.getElementById("resultList").innerHTML = "";
     }
 
@@ -558,12 +602,25 @@
         data.games.forEach(game => {
           const enName = game.name;
           if (!enName) return;
-          const already = results.some(r => r.en.toLowerCase() === enName.toLowerCase());
-          if (!already) {
+          const placeId = String(game.rootPlaceId || "");
+          const creator = game.creator && game.creator.name ? `制作: ${game.creator.name}` : "";
+          const playing = formatPlaying(game.playing);
+          const metaParts = [creator, playing, placeId ? `ID: ${placeId}` : ""].filter(Boolean);
+
+          const dictMatch = results.find(r => r.en.toLowerCase() === enName.toLowerCase());
+          if (dictMatch) {
+            if (game.iconUrl) dictMatch.iconUrl = game.iconUrl;
+            if (!dictMatch.placeId && placeId) dictMatch.placeId = placeId;
+            if (creator || playing) {
+              dictMatch.sub = `${dictMatch.sub} ・ ${[creator, playing].filter(Boolean).join(" / ")}`;
+            }
+          } else {
             results.push({
               tag: "ROBLOX公式取得",
               en: enName,
-              sub: `検索ヒット: ${(data.jpMap && data.jpMap[game.id]) || raw} / ID: ${game.rootPlaceId || game.id}`,
+              placeId,
+              iconUrl: game.iconUrl || "",
+              sub: metaParts.join(" / "),
               isDict: false
             });
           }
@@ -572,13 +629,13 @@
 
       if (results.length > 0) {
         renderResults(results);
-        status.textContent = `${results.length}件の英語タイトルを表示中（タップでコピー）`;
+        status.textContent = `${results.length}件表示中（画像と制作者を見て目的のゲームをコピー！）`;
       } else {
         status.textContent = "一致するゲームが見つかりませんでした。別の表記か「URL / IDから取得」を試してください。";
       }
     } catch (e) {
       if (results.length > 0) {
-        status.textContent = `${results.length}件の英語タイトルを表示中（タップでコピー）`;
+        status.textContent = `${results.length}件表示中`;
       } else {
         status.textContent = "検索に失敗しました。少し時間をおくか「URL / IDから取得」を試してください。";
       }
@@ -600,7 +657,7 @@
 
     const placeId = match[1];
     btn.disabled = true;
-    status.textContent = "Place IDから公式の英語ゲーム名を取得中...";
+    status.textContent = "画像と公式英語タイトルを取得中...";
     document.getElementById("resultList").innerHTML = "";
 
     try {
@@ -610,13 +667,17 @@
       const game = data.games && data.games[0];
 
       if (game && game.name) {
+        const creator = game.creator && game.creator.name ? `制作: ${game.creator.name}` : "";
+        const playing = formatPlaying(game.playing);
         renderResults([{
           tag: "公式英語タイトル",
           en: game.name,
-          sub: `Place ID: ${placeId} / 制作: ${game.creator ? game.creator.name : "Roblox"}`,
+          placeId: String(game.rootPlaceId || placeId),
+          iconUrl: game.iconUrl || "",
+          sub: [creator, playing, `ID: ${placeId}`].filter(Boolean).join(" / "),
           isDict: true
         }]);
-        status.textContent = "英語タイトルを取得しました！「コピー」でそのまま使えます。";
+        status.textContent = "画像と英語タイトルを取得しました！「コピー」でそのまま使えます。";
       } else {
         status.textContent = "ゲーム情報を取得できませんでした。IDを確認してください。";
       }
