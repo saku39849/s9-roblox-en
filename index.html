@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>S9 ROBLOX EN | 日本語→英語ゲーム名変換</title>
+<title>S9 ROBLOX EN | Game Title Converter</title>
 <style>
   :root {
     --bg: #07090e;
@@ -36,52 +36,74 @@
     position: sticky;
     top: 0;
     z-index: 40;
-    background: rgba(7, 9, 14, 0.88);
+    background: rgba(7, 9, 14, 0.9);
     backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--line);
   }
   .topbar-inner {
     max-width: 680px;
     margin: 0 auto;
-    padding: 11px 16px;
+    padding: 10px 14px;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 8px;
   }
   .brand-wrap {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     text-decoration: none;
+    min-width: 0;
   }
   .brand-icon {
-    width: 28px;
-    height: 28px;
+    width: 26px;
+    height: 26px;
     border-radius: 50%;
     object-fit: cover;
     border: 1px solid rgba(56, 189, 248, 0.5);
+    flex-shrink: 0;
   }
   .brand {
     font-weight: 900;
-    font-size: 1.05rem;
-    letter-spacing: 1.5px;
+    font-size: 0.96rem;
+    letter-spacing: 1px;
     background: linear-gradient(90deg, var(--blue), var(--red));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
+    white-space: nowrap;
+  }
+  .top-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
   }
   .maker-badge {
-    font-size: 0.72rem;
+    font-size: 0.68rem;
     font-weight: 800;
     color: var(--sub);
     border: 1px solid var(--line);
     background: var(--surface);
-    padding: 4px 10px;
+    padding: 3px 8px;
     border-radius: 999px;
+    white-space: nowrap;
   }
   .maker-badge span { color: var(--blue); }
+  .lang-select {
+    background: var(--surface2);
+    color: var(--text);
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    border-radius: 8px;
+    padding: 4px 7px;
+    font-size: 0.74rem;
+    font-weight: 800;
+    outline: none;
+    cursor: pointer;
+  }
 
   .hero {
-    padding: 28px 0 22px;
+    padding: 26px 0 20px;
     text-align: center;
   }
   .code-label {
@@ -92,12 +114,12 @@
     margin-bottom: 4px;
   }
   .hero h1 {
-    font-size: 1.55rem;
+    font-size: 1.5rem;
     font-weight: 900;
     margin-bottom: 8px;
   }
   .hero p {
-    font-size: 0.86rem;
+    font-size: 0.85rem;
     color: var(--sub);
   }
 
@@ -116,7 +138,7 @@
     background: transparent;
     color: var(--sub);
     font-weight: 800;
-    font-size: 0.85rem;
+    font-size: 0.84rem;
     padding: 10px 8px;
     border-radius: 8px;
     cursor: pointer;
@@ -357,6 +379,7 @@
   }
   @media (max-width: 480px) {
     .s9-actions { grid-template-columns: 1fr; }
+    .maker-badge { display: none; }
   }
   .btn-primary {
     display: block;
@@ -397,15 +420,25 @@
         <img src="logo.png" alt="S9" class="brand-icon" onerror="this.style.display='none'">
         <div class="brand">S9 ROBLOX EN</div>
       </a>
-      <div class="maker-badge">自作ツール by <span>saku</span></div>
+      <div class="top-right">
+        <div class="maker-badge" id="makerBadge">by <span>saku</span></div>
+        <select class="lang-select" id="langSelect" aria-label="Language" onchange="setLanguage(this.value)">
+          <option value="jp">JP 日本語</option>
+          <option value="en">EN English</option>
+          <option value="ko">KR 한국어</option>
+          <option value="es">ES Español</option>
+          <option value="fr">FR Français</option>
+          <option value="de">DE Deutsch</option>
+        </select>
+      </div>
     </div>
   </header>
 
   <main class="wrap">
     <section class="hero">
-      <div class="code-label">// S9 UTILITY TOOL</div>
-      <h1>ロブロックス英語名変換</h1>
-      <p>画像・制作者・同接数で確認しながら英語タイトルを取得＆ワンタップコピー</p>
+      <div class="code-label" id="codeLabel">// S9 UTILITY TOOL</div>
+      <h1 id="heroTitle">ロブロックス英語名変換</h1>
+      <p id="heroDesc">画像・制作者・同接数で確認しながら英語タイトルを取得＆ワンタップコピー</p>
     </section>
 
     <div class="tabs">
@@ -415,7 +448,7 @@
 
     <div class="card">
       <div id="mode-jp">
-        <label class="input-label" for="jpInput">日本語のゲーム名を入力（ひらがな・カタカナ・漢字OK）</label>
+        <label class="input-label" id="jpLabel" for="jpInput">日本語のゲーム名を入力（ひらがな・カタカナ・漢字OK）</label>
         <div class="search-row">
           <input type="text" id="jpInput" class="search-input" placeholder="例：物や人を飛ばす、ブロックスフルーツ、庭を育てる" onkeydown="if(event.key==='Enter') searchByJapanese()">
           <button class="search-btn" id="jpBtn" onclick="searchByJapanese()">変換</button>
@@ -432,7 +465,7 @@
       </div>
 
       <div id="mode-url" style="display:none;">
-        <label class="input-label" for="urlInput">RobloxゲームのURL または Place ID を貼り付け</label>
+        <label class="input-label" id="urlLabel" for="urlInput">RobloxゲームのURL または Place ID を貼り付け</label>
         <div class="search-row">
           <input type="text" id="urlInput" class="search-input" placeholder="https://www.roblox.com/ja/games/6961824067/..." onkeydown="if(event.key==='Enter') searchByUrl()">
           <button class="search-btn" id="urlBtn" onclick="searchByUrl()">取得</button>
@@ -447,34 +480,287 @@
       <div class="s9-head">
         <img src="logo.png" alt="saku ロゴ" class="s9-logo" onerror="this.style.display='none'">
         <div>
-          <div class="s9-sub">CREATED BY SAKU // S9 COMMUNITY</div>
-          <div class="s9-title">S9 公式コミュニティ</div>
+          <div class="s9-sub" id="s9Sub">CREATED BY SAKU // S9 COMMUNITY</div>
+          <div class="s9-title" id="s9Title">S9 公式コミュニティ</div>
         </div>
       </div>
-      <p class="s9-desc">
+      <p class="s9-desc" id="s9Desc">
         このツールは <strong>saku</strong> が自作・運営しています。コミュニティ「S9」では、ロブロックス雑談・スクリプト検索案内・Delta / Jr(QT) 無料キーサポート・サイト制作などを行っています。
       </p>
       <div class="s9-actions">
-        <a class="btn-primary" href="https://s9-community.vercel.app/" target="_blank" rel="noopener">S9 公式ページを見る</a>
-        <a class="btn-secondary" href="https://line.me/ti/g2/e8Sc4nUCbH5kzexZLSplmjF9kUQpNjAjLXmJKw?utm_source=invitation&utm_medium=link_copy&utm_campaign=default" target="_blank" rel="noopener">オプチャに参加する</a>
+        <a class="btn-primary" id="btnPortal" href="https://s9-community.vercel.app/" target="_blank" rel="noopener">S9 公式ページを見る</a>
+        <a class="btn-secondary" id="btnChat" href="https://line.me/ti/g2/e8Sc4nUCbH5kzexZLSplmjF9kUQpNjAjLXmJKw?utm_source=invitation&utm_medium=link_copy&utm_campaign=default" target="_blank" rel="noopener">オプチャに参加する</a>
       </div>
     </section>
 
-    <footer class="footer">
+    <footer class="footer" id="footerText">
       Created by saku | S9 Portal (s9-community.vercel.app)
     </footer>
   </main>
 
 <script>
+  const I18N = {
+    jp: {
+      maker: "自作 by <span>saku</span>",
+      heroTitle: "ロブロックス英語名変換",
+      heroDesc: "画像・制作者・同接数で確認しながら英語タイトルを取得＆ワンタップコピー",
+      tabJp: "日本語名から変換",
+      tabUrl: "URL / IDから取得",
+      jpLabel: "日本語のゲーム名を入力（ひらがな・カタカナ・漢字OK）",
+      jpPlaceholder: "例：物や人を飛ばす、ブロックスフルーツ、庭を育てる",
+      jpBtn: "変換",
+      urlLabel: "RobloxゲームのURL または Place ID を貼り付け",
+      urlPlaceholder: "https://www.roblox.com/ja/games/6961824067/...",
+      urlBtn: "取得",
+      s9Sub: "CREATED BY SAKU // S9 COMMUNITY",
+      s9Title: "S9 公式コミュニティ",
+      s9Desc: "このツールは <strong>saku</strong> が自作・運営しています。コミュニティ「S9」では、ロブロックス雑談・スクリプト検索案内・Delta / Jr(QT) 無料キーサポート・サイト制作などを行っています。",
+      btnPortal: "S9 公式ページを見る",
+      btnChat: "オプチャに参加する",
+      footer: "Created by saku | S9 Portal (s9-community.vercel.app)",
+      copy: "コピー",
+      copied: "コピー完了",
+      openRoblox: "Roblox開く",
+      tagDict: "辞書ヒット・公式",
+      tagApi: "ROBLOX公式取得",
+      tagUrl: "公式英語タイトル",
+      searching: "画像・制作者・英語タイトルを検索中...",
+      fetchingId: "画像と公式英語タイトルを取得中...",
+      foundCount: (n) => `${n}件表示中（画像と制作者を見て目的のゲームをコピー！）`,
+      notFound: "一致するゲームが見つかりませんでした。別の表記か「URL / IDから取得」を試してください。",
+      errSearch: "検索に失敗しました。少し時間をおくか「URL / IDから取得」を試してください。",
+      errUrl: "取得に失敗しました。URL・IDが公開中のゲームか確認してください。",
+      needJp: "日本語のゲーム名を入力してください。",
+      needUrl: "URLまたは数字のPlace IDを正しく貼り付けてください。",
+      creatorPrefix: "制作",
+      idPrefix: "ID",
+      playingFmt: (n) => typeof n === "number" ? (n >= 10000 ? `${(n / 10000).toFixed(1)}万人プレイ中` : `${n.toLocaleString()}人プレイ中`) : ""
+    },
+    en: {
+      maker: "Made by <span>saku</span>",
+      heroTitle: "Roblox English Title Converter",
+      heroDesc: "Find original English titles with icons, creators, and live player counts",
+      tabJp: "Search by JP Name",
+      tabUrl: "From URL / Place ID",
+      jpLabel: "Enter Japanese game name (Hiragana / Katakana / Kanji)",
+      jpPlaceholder: "e.g. 物や人を飛ばす, ブロックスフルーツ, フィッシュ",
+      jpBtn: "Convert",
+      urlLabel: "Paste Roblox game URL or Place ID",
+      urlPlaceholder: "https://www.roblox.com/games/6961824067/...",
+      urlBtn: "Get",
+      s9Sub: "CREATED BY SAKU // S9 COMMUNITY",
+      s9Title: "S9 Official Community",
+      s9Desc: "Built and maintained by <strong>saku</strong>. S9 Community covers Roblox chat, script search guides, free key support for Delta / Jr(QT), and web tools.",
+      btnPortal: "Open S9 Portal",
+      btnChat: "Join OpenChat",
+      footer: "Created by saku | S9 Portal (s9-community.vercel.app)",
+      copy: "Copy",
+      copied: "Copied!",
+      openRoblox: "Roblox",
+      tagDict: "DICT + OFFICIAL",
+      tagApi: "ROBLOX API",
+      tagUrl: "OFFICIAL TITLE",
+      searching: "Searching icons, creators, and English titles...",
+      fetchingId: "Fetching icon and official English title...",
+      foundCount: (n) => `${n} results shown — tap Copy on the game you want`,
+      notFound: "No matching games found. Try another keyword or URL / ID.",
+      errSearch: "Search failed. Please try again later or use URL / ID.",
+      errUrl: "Failed to fetch game info. Check if the URL or ID is public.",
+      needJp: "Please enter a Japanese game name.",
+      needUrl: "Please paste a valid Roblox URL or numeric Place ID.",
+      creatorPrefix: "By",
+      idPrefix: "ID",
+      playingFmt: (n) => typeof n === "number" ? `${n.toLocaleString()} playing` : ""
+    },
+    ko: {
+      maker: "제작 <span>saku</span>",
+      heroTitle: "로블록스 영어 제목 변환기",
+      heroDesc: "아이콘·제작자·동접 수를 확인하며 영어 게임명을 찾고 원탭 복사",
+      tabJp: "일본어명으로 변환",
+      tabUrl: "URL / ID로 조회",
+      jpLabel: "일본어 게임 이름을 입력하세요",
+      jpPlaceholder: "예: 物や人を飛ばす, ブロックスフルーツ, フィッシュ",
+      jpBtn: "변환",
+      urlLabel: "Roblox 게임 URL 또는 Place ID 붙여넣기",
+      urlPlaceholder: "https://www.roblox.com/games/6961824067/...",
+      urlBtn: "조회",
+      s9Sub: "CREATED BY SAKU // S9 COMMUNITY",
+      s9Title: "S9 공식 커뮤니티",
+      s9Desc: "<strong>saku</strong>가 직접 제작·운영하는 도구입니다. S9 커뮤니티에서는 로블록스 대화, 스크립트 검색 안내, Delta / Jr(QT) 무료 키 지원 등을 제공합니다.",
+      btnPortal: "S9 공식 페이지",
+      btnChat: "오픈채팅 참여",
+      footer: "Created by saku | S9 Portal (s9-community.vercel.app)",
+      copy: "복사",
+      copied: "복사됨",
+      openRoblox: "Roblox",
+      tagDict: "사전 + 공식",
+      tagApi: "ROBLOX 공식",
+      tagUrl: "공식 영어명",
+      searching: "아이콘과 영어 제목 검색 중...",
+      fetchingId: "게임 정보 불러오는 중...",
+      foundCount: (n) => `${n}개 표시 중 — 원하는 게임의 복사를 누르세요`,
+      notFound: "일치하는 게임을 찾지 못했습니다. 다른 검색어나 URL/ID를 시도하세요.",
+      errSearch: "검색에 실패했습니다. 잠시 후 다시 시도해 주세요.",
+      errUrl: "정보를 가져오지 못했습니다. 공개 게임인지 확인하세요.",
+      needJp: "일본어 게임 이름을 입력해 주세요.",
+      needUrl: "올바른 Roblox URL 또는 Place ID를 입력해 주세요.",
+      creatorPrefix: "제작",
+      idPrefix: "ID",
+      playingFmt: (n) => typeof n === "number" ? `${n.toLocaleString()}명 플레이 중` : ""
+    },
+    es: {
+      maker: "Por <span>saku</span>",
+      heroTitle: "Conversor de Títulos Roblox (EN)",
+      heroDesc: "Consulta icono, creador y jugadores activos para copiar el título original en inglés",
+      tabJp: "Nombre en JP",
+      tabUrl: "URL / Place ID",
+      jpLabel: "Escribe el nombre del juego en japonés",
+      jpPlaceholder: "ej. 物や人を飛ばす, ブロックスフルーツ, フィッシュ",
+      jpBtn: "Convertir",
+      urlLabel: "Pega la URL del juego de Roblox o Place ID",
+      urlPlaceholder: "https://www.roblox.com/games/6961824067/...",
+      urlBtn: "Obtener",
+      s9Sub: "CREATED BY SAKU // S9 COMMUNITY",
+      s9Title: "Comunidad Oficial S9",
+      s9Desc: "Creado por <strong>saku</strong>. En S9 Community compartimos chat de Roblox, guías de búsqueda de scripts, soporte de keys y herramientas web.",
+      btnPortal: "Portal S9",
+      btnChat: "Unirse al Chat",
+      footer: "Created by saku | S9 Portal (s9-community.vercel.app)",
+      copy: "Copiar",
+      copied: "¡Copiado!",
+      openRoblox: "Roblox",
+      tagDict: "DICC + OFICIAL",
+      tagApi: "ROBLOX API",
+      tagUrl: "TÍTULO OFICIAL",
+      searching: "Buscando iconos y títulos en inglés...",
+      fetchingId: "Obteniendo información del juego...",
+      foundCount: (n) => `${n} resultados — toca Copiar en el juego deseado`,
+      notFound: "No se encontraron juegos. Prueba otro nombre o URL / ID.",
+      errSearch: "Error al buscar. Inténtalo más tarde.",
+      errUrl: "No se pudo obtener el juego. Verifica la URL o ID.",
+      needJp: "Introduce un nombre de juego en japonés.",
+      needUrl: "Introduce una URL de Roblox o Place ID válida.",
+      creatorPrefix: "Por",
+      idPrefix: "ID",
+      playingFmt: (n) => typeof n === "number" ? `${n.toLocaleString()} jugando` : ""
+    },
+    fr: {
+      maker: "Par <span>saku</span>",
+      heroTitle: "Convertisseur Titres Roblox (EN)",
+      heroDesc: "Vérifiez l'icône, le créateur et les joueurs actifs puis copiez le titre anglais",
+      tabJp: "Nom en JP",
+      tabUrl: "URL / Place ID",
+      jpLabel: "Entrez le nom du jeu en japonais",
+      jpPlaceholder: "ex. 物や人を飛ばす, ブロックスフルーツ, フィッシュ",
+      jpBtn: "Convertir",
+      urlLabel: "Collez l'URL du jeu Roblox ou le Place ID",
+      urlPlaceholder: "https://www.roblox.com/games/6961824067/...",
+      urlBtn: "Récupérer",
+      s9Sub: "CREATED BY SAKU // S9 COMMUNITY",
+      s9Title: "Communauté Officielle S9",
+      s9Desc: "Créé par <strong>saku</strong>. S9 Community propose discussions Roblox, guides de recherche de scripts, aide clés et outils web.",
+      btnPortal: "Portail S9",
+      btnChat: "Rejoindre le Chat",
+      footer: "Created by saku | S9 Portal (s9-community.vercel.app)",
+      copy: "Copier",
+      copied: "Copié !",
+      openRoblox: "Roblox",
+      tagDict: "DICO + OFFICIEL",
+      tagApi: "ROBLOX API",
+      tagUrl: "TITRE OFFICIEL",
+      searching: "Recherche des icônes et titres anglais...",
+      fetchingId: "Récupération des infos du jeu...",
+      foundCount: (n) => `${n} résultats — appuyez sur Copier`,
+      notFound: "Aucun jeu trouvé. Essayez un autre terme ou une URL / ID.",
+      errSearch: "Échec de la recherche. Réessayez plus tard.",
+      errUrl: "Impossible de récupérer le jeu. Vérifiez l'URL ou l'ID.",
+      needJp: "Veuillez entrer un nom de jeu en japonais.",
+      needUrl: "Veuillez coller une URL Roblox ou un Place ID valide.",
+      creatorPrefix: "Par",
+      idPrefix: "ID",
+      playingFmt: (n) => typeof n === "number" ? `${n.toLocaleString()} joueurs` : ""
+    },
+    de: {
+      maker: "Von <span>saku</span>",
+      heroTitle: "Roblox Englisch-Titel-Konverter",
+      heroDesc: "Icon, Ersteller und aktive Spieler prüfen und den englischen Titel kopieren",
+      tabJp: "JP-Name",
+      tabUrl: "URL / Place ID",
+      jpLabel: "Japanischen Spielnamen eingeben",
+      jpPlaceholder: "z. B. 物や人を飛ばす, ブロックスフルーツ, フィッシュ",
+      jpBtn: "Umwandeln",
+      urlLabel: "Roblox-Game-URL oder Place ID einfügen",
+      urlPlaceholder: "https://www.roblox.com/games/6961824067/...",
+      urlBtn: "Laden",
+      s9Sub: "CREATED BY SAKU // S9 COMMUNITY",
+      s9Title: "S9 Offizielle Community",
+      s9Desc: "Erstellt von <strong>saku</strong>. S9 Community bietet Roblox-Chat, Skript-Suchhilfen, Key-Support und Web-Tools.",
+      btnPortal: "S9 Portal",
+      btnChat: "Chat beitreten",
+      footer: "Created by saku | S9 Portal (s9-community.vercel.app)",
+      copy: "Kopieren",
+      copied: "Kopiert!",
+      openRoblox: "Roblox",
+      tagDict: "LEXIKON + OFFIZIELL",
+      tagApi: "ROBLOX API",
+      tagUrl: "OFFIZIELLER TITEL",
+      searching: "Suche Icons und englische Titel...",
+      fetchingId: "Lade Spieldaten...",
+      foundCount: (n) => `${n} Treffer — tippe auf Kopieren`,
+      notFound: "Keine passenden Spiele gefunden. Versuche einen anderen Begriff oder URL/ID.",
+      errSearch: "Suche fehlgeschlagen. Bitte später erneut versuchen.",
+      errUrl: "Spieldaten konnten nicht geladen werden.",
+      needJp: "Bitte einen japanischen Spielnamen eingeben.",
+      needUrl: "Bitte eine gültige Roblox-URL oder Place ID eingeben.",
+      creatorPrefix: "Von",
+      idPrefix: "ID",
+      playingFmt: (n) => typeof n === "number" ? `${n.toLocaleString()} aktiv` : ""
+    }
+  };
+
+  let currentLang = "jp";
+  let lastResults = [];
+
+  function t() {
+    return I18N[currentLang] || I18N.jp;
+  }
+
+  function setLanguage(lang) {
+    currentLang = I18N[lang] ? lang : "jp";
+    const d = t();
+    document.getElementById("makerBadge").innerHTML = d.maker;
+    document.getElementById("heroTitle").textContent = d.heroTitle;
+    document.getElementById("heroDesc").textContent = d.heroDesc;
+    document.getElementById("tab-jp").textContent = d.tabJp;
+    document.getElementById("tab-url").textContent = d.tabUrl;
+    document.getElementById("jpLabel").textContent = d.jpLabel;
+    document.getElementById("jpInput").placeholder = d.jpPlaceholder;
+    document.getElementById("jpBtn").textContent = d.jpBtn;
+    document.getElementById("urlLabel").textContent = d.urlLabel;
+    document.getElementById("urlInput").placeholder = d.urlPlaceholder;
+    document.getElementById("urlBtn").textContent = d.urlBtn;
+    document.getElementById("s9Sub").textContent = d.s9Sub;
+    document.getElementById("s9Title").textContent = d.s9Title;
+    document.getElementById("s9Desc").innerHTML = d.s9Desc;
+    document.getElementById("btnPortal").textContent = d.btnPortal;
+    document.getElementById("btnChat").textContent = d.btnChat;
+    document.getElementById("footerText").textContent = d.footer;
+
+    if (lastResults.length > 0) {
+      renderResults(lastResults);
+      document.getElementById("statusMsg").textContent = d.foundCount(lastResults.length);
+    }
+  }
+
   const LOCAL_DICT = [
-    { jp: ["物や人を飛ばす", "ものやひとをとばす", "フリングシングスアンドピープル", "FTAP"], en: "Fling Things and People", placeId: "6961824067", note: "物理・投げ飛ばしアクション" },
-    { jp: ["ブロックスフルーツ", "ぶろっくすふるーつ", "ブロフル", "ぶろふる"], en: "Blox Fruits", placeId: "2753915549", note: "人気アクションRPG" },
-    { jp: ["庭を育てる", "にわをそだてる", "グロウアガーデン", "ぐろうあがーでん"], en: "Grow a Garden", placeId: "126884695634066", note: "農場・育成シミュレーター" },
-    { jp: ["ブレインロットを盗む", "ぶれいんろっとをぬすむ", "スティールアブレインロット"], en: "Steal a Brainrot", placeId: "109983668079237", note: "対戦・収集ゲーム" },
-    { jp: ["最強の戦場", "さいきょうのせんじょう", "ストロンゲストバトルグラウンド"], en: "The Strongest Battlegrounds", placeId: "10449761463", note: "対戦アクション" },
-    { jp: ["フィッシュ", "ふぃっしゅ", "釣り"], en: "Fisch", placeId: "16732694052", note: "釣りアドベンチャー" },
-    { jp: ["ドアーズ", "どあーず"], en: "DOORS", placeId: "6516141723", note: "ホラー脱出" },
-    { jp: ["ライバル", "らいばる", "ライバルズ"], en: "RIVALS", placeId: "17625359962", note: "FPS対戦" }
+    { jp: ["物や人を飛ばす", "ものやひとをとばす", "フリングシングスアンドピープル", "FTAP"], en: "Fling Things and People", placeId: "6961824067" },
+    { jp: ["ブロックスフルーツ", "ぶろっくすふるーつ", "ブロフル", "ぶろふる"], en: "Blox Fruits", placeId: "2753915549" },
+    { jp: ["庭を育てる", "にわをそだてる", "グロウアガーデン", "ぐろうあがーでん"], en: "Grow a Garden", placeId: "126884695634066" },
+    { jp: ["ブレインロットを盗む", "ぶれいんろっとをぬすむ", "スティールアブレインロット"], en: "Steal a Brainrot", placeId: "109983668079237" },
+    { jp: ["最強の戦場", "さいきょうのせんじょう", "ストロンゲストバトルグラウンド"], en: "The Strongest Battlegrounds", placeId: "10449761463" },
+    { jp: ["フィッシュ", "ふぃっしゅ", "釣り"], en: "Fisch", placeId: "16732694052" },
+    { jp: ["ドアーズ", "どあーず"], en: "DOORS", placeId: "6516141723" },
+    { jp: ["ライバル", "らいばる", "ライバルズ"], en: "RIVALS", placeId: "17625359962" }
   ];
 
   function switchMode(mode) {
@@ -484,6 +770,7 @@
     document.getElementById("tab-url").classList.toggle("active", mode === "url");
     document.getElementById("statusMsg").textContent = "";
     document.getElementById("resultList").innerHTML = "";
+    lastResults = [];
   }
 
   function quickSearch(word) {
@@ -504,24 +791,19 @@
   }
 
   function copyName(btn, text) {
+    const d = t();
     navigator.clipboard.writeText(text).then(() => {
-      const orig = btn.textContent;
-      btn.textContent = "コピー完了";
+      btn.textContent = d.copied;
       btn.classList.add("copied");
       setTimeout(() => {
-        btn.textContent = orig;
+        btn.textContent = d.copy;
         btn.classList.remove("copied");
       }, 1400);
     });
   }
 
-  function formatPlaying(num) {
-    if (typeof num !== "number") return "";
-    if (num >= 10000) return `${(num / 10000).toFixed(1)}万人プレイ中`;
-    return `${num.toLocaleString()}人プレイ中`;
-  }
-
   function renderResults(items) {
+    const d = t();
     const list = document.getElementById("resultList");
     list.innerHTML = "";
     items.forEach(item => {
@@ -533,18 +815,25 @@
         : `<div class="thumb-placeholder">NO IMG</div>`;
 
       const pageBtnHtml = item.placeId
-        ? `<a class="page-link" href="https://www.roblox.com/games/${escapeHtml(item.placeId)}" target="_blank" rel="noopener">Roblox開く</a>`
+        ? `<a class="page-link" href="https://www.roblox.com/games/${escapeHtml(item.placeId)}" target="_blank" rel="noopener">${escapeHtml(d.openRoblox)}</a>`
         : "";
+
+      const metaParts = [];
+      if (item.creator) metaParts.push(`${d.creatorPrefix}: ${item.creator}`);
+      if (typeof item.playing === "number") metaParts.push(d.playingFmt(item.playing));
+      if (item.placeId) metaParts.push(`${d.idPrefix}: ${item.placeId}`);
+
+      const tagText = item.kind === "url" ? d.tagUrl : (item.isDict ? d.tagDict : d.tagApi);
 
       div.innerHTML = `
         ${thumbHtml}
         <div class="res-meta">
-          <span class="res-tag">${escapeHtml(item.tag)}</span>
+          <span class="res-tag">${escapeHtml(tagText)}</span>
           <div class="res-en">${escapeHtml(item.en)}</div>
-          <div class="res-jp">${escapeHtml(item.sub)}</div>
+          <div class="res-jp">${escapeHtml(metaParts.join(" / "))}</div>
         </div>
         <div class="res-btns">
-          <button class="copy-btn">コピー</button>
+          <button class="copy-btn">${escapeHtml(d.copy)}</button>
           ${pageBtnHtml}
         </div>
       `;
@@ -556,30 +845,29 @@
   }
 
   async function searchByJapanese() {
+    const d = t();
     const raw = document.getElementById("jpInput").value.trim();
     const status = document.getElementById("statusMsg");
     const btn = document.getElementById("jpBtn");
     if (!raw) {
-      status.textContent = "日本語のゲーム名を入力してください。";
+      status.textContent = d.needJp;
       return;
     }
 
     const q = normalizeText(raw);
-    const dictMatches = [];
-    LOCAL_DICT.forEach(entry => {
-      const hit = entry.jp.some(alias => {
+    const dictMatches = LOCAL_DICT.filter(entry =>
+      entry.jp.some(alias => {
         const a = normalizeText(alias);
         return a.includes(q) || q.includes(a);
-      });
-      if (hit) dictMatches.push(entry);
-    });
+      })
+    );
 
     btn.disabled = true;
-    status.textContent = "画像・制作者・英語タイトルを検索中...";
+    status.textContent = d.searching;
     document.getElementById("resultList").innerHTML = "";
+    lastResults = [];
 
     const results = [];
-
     try {
       const res = await fetch(`/api/search?q=${encodeURIComponent(raw)}`);
       if (!res.ok) throw new Error("api error");
@@ -590,62 +878,56 @@
           const enName = game.name;
           if (!enName) return;
           const placeId = String(game.rootPlaceId || "");
-          const creator = game.creator && game.creator.name ? `制作: ${game.creator.name}` : "";
-          const playing = formatPlaying(game.playing);
-
-          const matchedEntry = dictMatches.find(d =>
-            d.en.toLowerCase() === enName.toLowerCase() ||
-            (d.placeId && d.placeId === placeId)
+          const isDict = dictMatches.some(dItem =>
+            dItem.en.toLowerCase() === enName.toLowerCase() ||
+            (dItem.placeId && dItem.placeId === placeId)
           );
 
-          const subParts = [];
-          if (matchedEntry) subParts.push(matchedEntry.note);
-          if (creator) subParts.push(creator);
-          if (playing) subParts.push(playing);
-          if (placeId) subParts.push(`ID: ${placeId}`);
-
           results.push({
-            tag: matchedEntry ? "辞書ヒット・公式" : "ROBLOX公式取得",
+            kind: "jp",
             en: enName,
             placeId,
             iconUrl: game.iconUrl || "",
-            sub: subParts.join(" / "),
-            isDict: Boolean(matchedEntry)
+            creator: game.creator && game.creator.name ? game.creator.name : "",
+            playing: game.playing,
+            isDict
           });
         });
       }
 
-      // 辞書ヒットを先頭に並べる
       results.sort((a, b) => (b.isDict ? 1 : 0) - (a.isDict ? 1 : 0));
+      lastResults = results;
 
       if (results.length > 0) {
         renderResults(results);
-        status.textContent = `${results.length}件表示中（画像と制作者を見て目的のゲームをコピー！）`;
+        status.textContent = d.foundCount(results.length);
       } else {
-        status.textContent = "一致するゲームが見つかりませんでした。別の表記か「URL / IDから取得」を試してください。";
+        status.textContent = d.notFound;
       }
     } catch (e) {
-      status.textContent = "検索に失敗しました。少し時間をおくか「URL / IDから取得」を試してください。";
+      status.textContent = d.errSearch;
     } finally {
       btn.disabled = false;
     }
   }
 
   async function searchByUrl() {
+    const d = t();
     const raw = document.getElementById("urlInput").value.trim();
     const status = document.getElementById("statusMsg");
     const btn = document.getElementById("urlBtn");
 
     const match = raw.match(/(\d{5,})/);
     if (!match) {
-      status.textContent = "URLまたは数字のPlace IDを正しく貼り付けてください。";
+      status.textContent = d.needUrl;
       return;
     }
 
     const placeId = match[1];
     btn.disabled = true;
-    status.textContent = "画像と公式英語タイトルを取得中...";
+    status.textContent = d.fetchingId;
     document.getElementById("resultList").innerHTML = "";
+    lastResults = [];
 
     try {
       const res = await fetch(`/api/search?placeId=${encodeURIComponent(placeId)}`);
@@ -654,22 +936,23 @@
       const game = data.games && data.games[0];
 
       if (game && game.name) {
-        const creator = game.creator && game.creator.name ? `制作: ${game.creator.name}` : "";
-        const playing = formatPlaying(game.playing);
-        renderResults([{
-          tag: "公式英語タイトル",
+        const item = {
+          kind: "url",
           en: game.name,
           placeId: String(game.rootPlaceId || placeId),
           iconUrl: game.iconUrl || "",
-          sub: [creator, playing, `ID: ${placeId}`].filter(Boolean).join(" / "),
+          creator: game.creator && game.creator.name ? game.creator.name : "",
+          playing: game.playing,
           isDict: true
-        }]);
-        status.textContent = "画像と英語タイトルを取得しました！「コピー」でそのまま使えます。";
+        };
+        lastResults = [item];
+        renderResults(lastResults);
+        status.textContent = d.foundCount(1);
       } else {
-        status.textContent = "ゲーム情報を取得できませんでした。IDを確認してください。";
+        status.textContent = d.errUrl;
       }
     } catch (e) {
-      status.textContent = "取得に失敗しました。URL・IDが公開中のゲームか確認してください。";
+      status.textContent = d.errUrl;
     } finally {
       btn.disabled = false;
     }
