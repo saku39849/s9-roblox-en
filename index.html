@@ -493,7 +493,7 @@
 <script>
   const QUICK_CHIPS = [
     {
-      query: "物や人を飛ばす",
+      jpQuery: "物や人を飛ばす",
       labels: {
         jp: "物や人を飛ばす",
         en: "Fling Things and People",
@@ -504,7 +504,7 @@
       }
     },
     {
-      query: "ブロックスフルーツ",
+      jpQuery: "ブロックスフルーツ",
       labels: {
         jp: "ブロックスフルーツ",
         en: "Blox Fruits",
@@ -515,7 +515,7 @@
       }
     },
     {
-      query: "庭を育てる",
+      jpQuery: "庭を育てる",
       labels: {
         jp: "庭を育てる",
         en: "Grow a Garden",
@@ -526,7 +526,7 @@
       }
     },
     {
-      query: "最強の戦場",
+      jpQuery: "最強の戦場",
       labels: {
         jp: "最強の戦場",
         en: "The Strongest Battlegrounds",
@@ -537,7 +537,7 @@
       }
     },
     {
-      query: "フィッシュ",
+      jpQuery: "フィッシュ",
       labels: {
         jp: "フィッシュ",
         en: "Fisch",
@@ -548,7 +548,7 @@
       }
     },
     {
-      query: "ドアーズ",
+      jpQuery: "ドアーズ",
       labels: {
         jp: "ドアーズ",
         en: "DOORS",
@@ -559,7 +559,7 @@
       }
     },
     {
-      query: "ライバル",
+      jpQuery: "ライバル",
       labels: {
         jp: "ライバル",
         en: "RIVALS",
@@ -615,7 +615,7 @@
       tabJp: "Search by JP Name",
       tabUrl: "From URL / Place ID",
       jpLabel: "Enter Japanese game name (Hiragana / Katakana / Kanji)",
-      jpPlaceholder: "e.g. 物や人を飛ばす, ブロックスフルーツ, フィッシュ",
+      jpPlaceholder: "e.g. Fling Things and People, Blox Fruits, Fisch",
       jpBtn: "Convert",
       urlLabel: "Paste Roblox game URL or Place ID",
       urlPlaceholder: "https://www.roblox.com/games/6961824067/...",
@@ -651,7 +651,7 @@
       tabJp: "일본어명으로 변환",
       tabUrl: "URL / ID로 조회",
       jpLabel: "일본어 게임 이름을 입력하세요",
-      jpPlaceholder: "예: 物や人を飛ばす, ブロックスフルーツ, フィッシュ",
+      jpPlaceholder: "예: 물건·사람 날리기, 블록스 프루츠, 피시",
       jpBtn: "변환",
       urlLabel: "Roblox 게임 URL 또는 Place ID 붙여넣기",
       urlPlaceholder: "https://www.roblox.com/games/6961824067/...",
@@ -687,7 +687,7 @@
       tabJp: "Nombre en JP",
       tabUrl: "URL / Place ID",
       jpLabel: "Escribe el nombre del juego en japonés",
-      jpPlaceholder: "ej. 物や人を飛ばす, ブロックスフルーツ, フィッシュ",
+      jpPlaceholder: "ej. Lanzar Cosas y Gente, Blox Fruits, Fisch",
       jpBtn: "Convertir",
       urlLabel: "Pega la URL del juego de Roblox o Place ID",
       urlPlaceholder: "https://www.roblox.com/games/6961824067/...",
@@ -723,7 +723,7 @@
       tabJp: "Nom en JP",
       tabUrl: "URL / Place ID",
       jpLabel: "Entrez le nom du jeu en japonais",
-      jpPlaceholder: "ex. 物や人を飛ばす, ブロックスフルーツ, フィッシュ",
+      jpPlaceholder: "ex. Lancer des Objets et Gens, Blox Fruits, Fisch",
       jpBtn: "Convertir",
       urlLabel: "Collez l'URL du jeu Roblox ou le Place ID",
       urlPlaceholder: "https://www.roblox.com/games/6961824067/...",
@@ -759,7 +759,7 @@
       tabJp: "JP-Name",
       tabUrl: "URL / Place ID",
       jpLabel: "Japanischen Spielnamen eingeben",
-      jpPlaceholder: "z. B. 物や人を飛ばす, ブロックスフルーツ, フィッシュ",
+      jpPlaceholder: "z. B. Dinge & Leute schleudern, Blox Fruits, Fisch",
       jpBtn: "Umwandeln",
       urlLabel: "Roblox-Game-URL oder Place ID einfügen",
       urlPlaceholder: "https://www.roblox.com/games/6961824067/...",
@@ -792,6 +792,7 @@
 
   let currentLang = "jp";
   let lastResults = [];
+  let selectedChipIndex = null;
 
   function t() {
     return I18N[currentLang] || I18N.jp;
@@ -800,12 +801,17 @@
   function renderChips() {
     const container = document.getElementById("chipsContainer");
     container.innerHTML = "";
-    QUICK_CHIPS.forEach(item => {
+    QUICK_CHIPS.forEach((item, idx) => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "chip";
       btn.textContent = item.labels[currentLang] || item.labels.jp;
-      btn.addEventListener("click", () => quickSearch(item.query));
+      btn.addEventListener("click", () => {
+        selectedChipIndex = idx;
+        const val = item.labels[currentLang] || item.labels.jp;
+        document.getElementById("jpInput").value = val;
+        searchByJapanese(item.jpQuery);
+      });
       container.appendChild(btn);
     });
   }
@@ -830,6 +836,21 @@
     document.getElementById("btnPortal").textContent = d.btnPortal;
     document.getElementById("btnChat").textContent = d.btnChat;
     document.getElementById("footerText").textContent = d.footer;
+
+    // 入力欄の中身も選択された言語に合わせて更新
+    const jpInputEl = document.getElementById("jpInput");
+    if (selectedChipIndex !== null && QUICK_CHIPS[selectedChipIndex]) {
+      jpInputEl.value = QUICK_CHIPS[selectedChipIndex].labels[currentLang] || QUICK_CHIPS[selectedChipIndex].labels.jp;
+    } else if (jpInputEl.value.trim()) {
+      const matched = QUICK_CHIPS.find(c =>
+        c.jpQuery === jpInputEl.value.trim() ||
+        Object.values(c.labels).some(v => v.toLowerCase() === jpInputEl.value.trim().toLowerCase())
+      );
+      if (matched) {
+        jpInputEl.value = matched.labels[currentLang] || matched.labels.jp;
+      }
+    }
+
     renderChips();
 
     if (lastResults.length > 0) {
@@ -857,11 +878,6 @@
     document.getElementById("statusMsg").textContent = "";
     document.getElementById("resultList").innerHTML = "";
     lastResults = [];
-  }
-
-  function quickSearch(word) {
-    document.getElementById("jpInput").value = word;
-    searchByJapanese();
   }
 
   function normalizeText(str) {
@@ -930,9 +946,17 @@
     });
   }
 
-  async function searchByJapanese() {
+  async function searchByJapanese(overrideQuery) {
     const d = t();
-    const raw = document.getElementById("jpInput").value.trim();
+    const inputEl = document.getElementById("jpInput");
+    const raw = (typeof overrideQuery === "string" && overrideQuery.trim())
+      ? overrideQuery.trim()
+      : inputEl.value.trim();
+
+    if (typeof overrideQuery !== "string") {
+      selectedChipIndex = null;
+    }
+
     const status = document.getElementById("statusMsg");
     const btn = document.getElementById("jpBtn");
     if (!raw) {
