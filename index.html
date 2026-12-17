@@ -453,15 +453,7 @@
           <input type="text" id="jpInput" class="search-input" placeholder="例：物や人を飛ばす、ブロックスフルーツ、庭を育てる" onkeydown="if(event.key==='Enter') searchByJapanese()">
           <button class="search-btn" id="jpBtn" onclick="searchByJapanese()">変換</button>
         </div>
-        <div class="chips">
-          <button class="chip" onclick="quickSearch('物や人を飛ばす')">物や人を飛ばす</button>
-          <button class="chip" onclick="quickSearch('ブロックスフルーツ')">ブロックスフルーツ</button>
-          <button class="chip" onclick="quickSearch('庭を育てる')">庭を育てる</button>
-          <button class="chip" onclick="quickSearch('最強の戦場')">最強の戦場</button>
-          <button class="chip" onclick="quickSearch('フィッシュ')">フィッシュ</button>
-          <button class="chip" onclick="quickSearch('ドアーズ')">ドアーズ</button>
-          <button class="chip" onclick="quickSearch('ライバル')">ライバル</button>
-        </div>
+        <div class="chips" id="chipsContainer"></div>
       </div>
 
       <div id="mode-url" style="display:none;">
@@ -499,6 +491,86 @@
   </main>
 
 <script>
+  const QUICK_CHIPS = [
+    {
+      query: "物や人を飛ばす",
+      labels: {
+        jp: "物や人を飛ばす",
+        en: "Fling Things and People",
+        ko: "물건·사람 날리기",
+        es: "Lanzar Cosas y Gente",
+        fr: "Lancer des Objets et Gens",
+        de: "Dinge & Leute schleudern"
+      }
+    },
+    {
+      query: "ブロックスフルーツ",
+      labels: {
+        jp: "ブロックスフルーツ",
+        en: "Blox Fruits",
+        ko: "블록스 프루츠",
+        es: "Blox Fruits",
+        fr: "Blox Fruits",
+        de: "Blox Fruits"
+      }
+    },
+    {
+      query: "庭を育てる",
+      labels: {
+        jp: "庭を育てる",
+        en: "Grow a Garden",
+        ko: "정원 가꾸기",
+        es: "Cultivar un Jardín",
+        fr: "Cultiver un Jardin",
+        de: "Garten anbauen"
+      }
+    },
+    {
+      query: "最強の戦場",
+      labels: {
+        jp: "最強の戦場",
+        en: "The Strongest Battlegrounds",
+        ko: "최강의 전장",
+        es: "The Strongest Battlegrounds",
+        fr: "The Strongest Battlegrounds",
+        de: "The Strongest Battlegrounds"
+      }
+    },
+    {
+      query: "フィッシュ",
+      labels: {
+        jp: "フィッシュ",
+        en: "Fisch",
+        ko: "피시",
+        es: "Fisch",
+        fr: "Fisch",
+        de: "Fisch"
+      }
+    },
+    {
+      query: "ドアーズ",
+      labels: {
+        jp: "ドアーズ",
+        en: "DOORS",
+        ko: "도어즈",
+        es: "DOORS",
+        fr: "DOORS",
+        de: "DOORS"
+      }
+    },
+    {
+      query: "ライバル",
+      labels: {
+        jp: "ライバル",
+        en: "RIVALS",
+        ko: "라이벌",
+        es: "RIVALS",
+        fr: "RIVALS",
+        de: "RIVALS"
+      }
+    }
+  ];
+
   const I18N = {
     jp: {
       maker: "自作 by <span>saku</span>",
@@ -725,6 +797,19 @@
     return I18N[currentLang] || I18N.jp;
   }
 
+  function renderChips() {
+    const container = document.getElementById("chipsContainer");
+    container.innerHTML = "";
+    QUICK_CHIPS.forEach(item => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "chip";
+      btn.textContent = item.labels[currentLang] || item.labels.jp;
+      btn.addEventListener("click", () => quickSearch(item.query));
+      container.appendChild(btn);
+    });
+  }
+
   function setLanguage(lang) {
     currentLang = I18N[lang] ? lang : "jp";
     const d = t();
@@ -745,6 +830,7 @@
     document.getElementById("btnPortal").textContent = d.btnPortal;
     document.getElementById("btnChat").textContent = d.btnChat;
     document.getElementById("footerText").textContent = d.footer;
+    renderChips();
 
     if (lastResults.length > 0) {
       renderResults(lastResults);
@@ -957,6 +1043,8 @@
       btn.disabled = false;
     }
   }
+
+  renderChips();
 </script>
 </body>
 </html>
