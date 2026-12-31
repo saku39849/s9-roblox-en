@@ -321,10 +321,26 @@
     border-radius: 8px;
     padding: 5px 8px;
     background: var(--bg);
+    white-space: nowrap;
   }
   .page-link:hover {
     color: var(--text);
     border-color: var(--sub);
+  }
+  .script-link {
+    text-align: center;
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: var(--text);
+    text-decoration: none;
+    border: 1px solid rgba(244, 63, 94, 0.45);
+    border-radius: 8px;
+    padding: 5px 8px;
+    background: rgba(244, 63, 94, 0.14);
+    white-space: nowrap;
+  }
+  .script-link:hover {
+    border-color: var(--red);
   }
 
   .s9-box {
@@ -376,6 +392,19 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 10px;
+  }
+  .btn-script {
+    grid-column: 1 / -1;
+    display: block;
+    text-align: center;
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 0.86rem;
+    color: var(--text);
+    text-decoration: none;
+    background: rgba(244, 63, 94, 0.14);
+    border: 1px solid rgba(244, 63, 94, 0.45);
   }
   @media (max-width: 480px) {
     .s9-actions { grid-template-columns: 1fr; }
@@ -482,6 +511,7 @@
       <div class="s9-actions">
         <a class="btn-primary" id="btnPortal" href="https://s9-community.vercel.app/" target="_blank" rel="noopener">S9 公式ページを見る</a>
         <a class="btn-secondary" id="btnChat" href="https://line.me/ti/g2/e8Sc4nUCbH5kzexZLSplmjF9kUQpNjAjLXmJKw?utm_source=invitation&utm_medium=link_copy&utm_campaign=default" target="_blank" rel="noopener">オプチャに参加する</a>
+        <a class="btn-script" id="btnScript" href="https://sk-konbu.site/search/scriptblox" target="_blank" rel="noopener noreferrer">酢昆布のスクリプト検索へ飛ぶ</a>
       </div>
     </section>
 
@@ -491,84 +521,16 @@
   </main>
 
 <script>
+  const SCRIPTBLOX_URL = "https://sk-konbu.site/search/scriptblox";
+
   const QUICK_CHIPS = [
-    {
-      jpQuery: "物や人を飛ばす",
-      labels: {
-        jp: "物や人を飛ばす",
-        en: "Fling Things and People",
-        ko: "물건·사람 날리기",
-        es: "Lanzar Cosas y Gente",
-        fr: "Lancer des Objets et Gens",
-        de: "Dinge & Leute schleudern"
-      }
-    },
-    {
-      jpQuery: "ブロックスフルーツ",
-      labels: {
-        jp: "ブロックスフルーツ",
-        en: "Blox Fruits",
-        ko: "블록스 프루츠",
-        es: "Blox Fruits",
-        fr: "Blox Fruits",
-        de: "Blox Fruits"
-      }
-    },
-    {
-      jpQuery: "庭を育てる",
-      labels: {
-        jp: "庭を育てる",
-        en: "Grow a Garden",
-        ko: "정원 가꾸기",
-        es: "Cultivar un Jardín",
-        fr: "Cultiver un Jardin",
-        de: "Garten anbauen"
-      }
-    },
-    {
-      jpQuery: "最強の戦場",
-      labels: {
-        jp: "最強の戦場",
-        en: "The Strongest Battlegrounds",
-        ko: "최강의 전장",
-        es: "The Strongest Battlegrounds",
-        fr: "The Strongest Battlegrounds",
-        de: "The Strongest Battlegrounds"
-      }
-    },
-    {
-      jpQuery: "フィッシュ",
-      labels: {
-        jp: "フィッシュ",
-        en: "Fisch",
-        ko: "피시",
-        es: "Fisch",
-        fr: "Fisch",
-        de: "Fisch"
-      }
-    },
-    {
-      jpQuery: "ドアーズ",
-      labels: {
-        jp: "ドアーズ",
-        en: "DOORS",
-        ko: "도어즈",
-        es: "DOORS",
-        fr: "DOORS",
-        de: "DOORS"
-      }
-    },
-    {
-      jpQuery: "ライバル",
-      labels: {
-        jp: "ライバル",
-        en: "RIVALS",
-        ko: "라이벌",
-        es: "RIVALS",
-        fr: "RIVALS",
-        de: "RIVALS"
-      }
-    }
+    { jpQuery: "物や人を飛ばす", labels: { jp: "物や人を飛ばす", en: "Fling Things and People", ko: "물건·사람 날리기", es: "Lanzar Cosas y Gente", fr: "Lancer des Objets et Gens", de: "Dinge & Leute schleudern" } },
+    { jpQuery: "ブロックスフルーツ", labels: { jp: "ブロックスフルーツ", en: "Blox Fruits", ko: "블록스 프루츠", es: "Blox Fruits", fr: "Blox Fruits", de: "Blox Fruits" } },
+    { jpQuery: "庭を育てる", labels: { jp: "庭を育てる", en: "Grow a Garden", ko: "정원 가꾸기", es: "Cultivar un Jardín", fr: "Cultiver un Jardin", de: "Garten anbauen" } },
+    { jpQuery: "最強の戦場", labels: { jp: "最強の戦場", en: "The Strongest Battlegrounds", ko: "최강의 전장", es: "The Strongest Battlegrounds", fr: "The Strongest Battlegrounds", de: "The Strongest Battlegrounds" } },
+    { jpQuery: "フィッシュ", labels: { jp: "フィッシュ", en: "Fisch", ko: "피시", es: "Fisch", fr: "Fisch", de: "Fisch" } },
+    { jpQuery: "ドアーズ", labels: { jp: "ドアーズ", en: "DOORS", ko: "도어즈", es: "DOORS", fr: "DOORS", de: "DOORS" } },
+    { jpQuery: "ライバル", labels: { jp: "ライバル", en: "RIVALS", ko: "라이벌", es: "RIVALS", fr: "RIVALS", de: "RIVALS" } }
   ];
 
   const I18N = {
@@ -589,10 +551,12 @@
       s9Desc: "このツールは <strong>saku</strong> が自作・運営しています。コミュニティ「S9」では、ロブロックス雑談・スクリプト検索案内・Delta / Jr(QT) 無料キーサポート・サイト制作などを行っています。",
       btnPortal: "S9 公式ページを見る",
       btnChat: "オプチャに参加する",
+      btnScript: "酢昆布のスクリプト検索へ飛ぶ",
       footer: "Created by saku | S9 Portal (s9-community.vercel.app)",
       copy: "コピー",
       copied: "コピー完了",
       openRoblox: "Roblox開く",
+      openScript: "スクリプト検索",
       tagDict: "辞書ヒット・公式",
       tagApi: "ROBLOX公式取得",
       tagUrl: "公式英語タイトル",
@@ -625,10 +589,12 @@
       s9Desc: "Built and maintained by <strong>saku</strong>. S9 Community covers Roblox chat, script search guides, free key support for Delta / Jr(QT), and web tools.",
       btnPortal: "Open S9 Portal",
       btnChat: "Join OpenChat",
+      btnScript: "Script Search (Sukonbu)",
       footer: "Created by saku | S9 Portal (s9-community.vercel.app)",
       copy: "Copy",
       copied: "Copied!",
       openRoblox: "Roblox",
+      openScript: "Scripts",
       tagDict: "DICT + OFFICIAL",
       tagApi: "ROBLOX API",
       tagUrl: "OFFICIAL TITLE",
@@ -661,10 +627,12 @@
       s9Desc: "<strong>saku</strong>가 직접 제작·운영하는 도구입니다. S9 커뮤니티에서는 로블록스 대화, 스크립트 검색 안내, Delta / Jr(QT) 무료 키 지원 등을 제공합니다.",
       btnPortal: "S9 공식 페이지",
       btnChat: "오픈채팅 참여",
+      btnScript: "스크립트 검색 (스콘부)",
       footer: "Created by saku | S9 Portal (s9-community.vercel.app)",
       copy: "복사",
       copied: "복사됨",
       openRoblox: "Roblox",
+      openScript: "스크립트",
       tagDict: "사전 + 공식",
       tagApi: "ROBLOX 공식",
       tagUrl: "공식 영어명",
@@ -697,10 +665,12 @@
       s9Desc: "Creado por <strong>saku</strong>. En S9 Community compartimos chat de Roblox, guías de búsqueda de scripts, soporte de keys y herramientas web.",
       btnPortal: "Portal S9",
       btnChat: "Unirse al Chat",
+      btnScript: "Buscar Scripts (Sukonbu)",
       footer: "Created by saku | S9 Portal (s9-community.vercel.app)",
       copy: "Copiar",
       copied: "¡Copiado!",
       openRoblox: "Roblox",
+      openScript: "Scripts",
       tagDict: "DICC + OFICIAL",
       tagApi: "ROBLOX API",
       tagUrl: "TÍTULO OFICIAL",
@@ -733,10 +703,12 @@
       s9Desc: "Créé par <strong>saku</strong>. S9 Community propose discussions Roblox, guides de recherche de scripts, aide clés et outils web.",
       btnPortal: "Portail S9",
       btnChat: "Rejoindre le Chat",
+      btnScript: "Scripts (Sukonbu)",
       footer: "Created by saku | S9 Portal (s9-community.vercel.app)",
       copy: "Copier",
       copied: "Copié !",
       openRoblox: "Roblox",
+      openScript: "Scripts",
       tagDict: "DICO + OFFICIEL",
       tagApi: "ROBLOX API",
       tagUrl: "TITRE OFFICIEL",
@@ -769,10 +741,12 @@
       s9Desc: "Erstellt von <strong>saku</strong>. S9 Community bietet Roblox-Chat, Skript-Suchhilfen, Key-Support und Web-Tools.",
       btnPortal: "S9 Portal",
       btnChat: "Chat beitreten",
+      btnScript: "Skriptsuche (Sukonbu)",
       footer: "Created by saku | S9 Portal (s9-community.vercel.app)",
       copy: "Kopieren",
       copied: "Kopiert!",
       openRoblox: "Roblox",
+      openScript: "Skripte",
       tagDict: "LEXIKON + OFFIZIELL",
       tagApi: "ROBLOX API",
       tagUrl: "OFFIZIELLER TITEL",
@@ -835,9 +809,9 @@
     document.getElementById("s9Desc").innerHTML = d.s9Desc;
     document.getElementById("btnPortal").textContent = d.btnPortal;
     document.getElementById("btnChat").textContent = d.btnChat;
+    document.getElementById("btnScript").textContent = d.btnScript;
     document.getElementById("footerText").textContent = d.footer;
 
-    // 入力欄の中身も選択された言語に合わせて更新
     const jpInputEl = document.getElementById("jpInput");
     if (selectedChipIndex !== null && QUICK_CHIPS[selectedChipIndex]) {
       jpInputEl.value = QUICK_CHIPS[selectedChipIndex].labels[currentLang] || QUICK_CHIPS[selectedChipIndex].labels.jp;
@@ -904,6 +878,13 @@
     });
   }
 
+  function copyAndOpenScript(enName) {
+    if (navigator.clipboard && enName) {
+      navigator.clipboard.writeText(enName).catch(() => {});
+    }
+    window.open(SCRIPTBLOX_URL, "_blank", "noopener,noreferrer");
+  }
+
   function renderResults(items) {
     const d = t();
     const list = document.getElementById("resultList");
@@ -936,11 +917,15 @@
         </div>
         <div class="res-btns">
           <button class="copy-btn">${escapeHtml(d.copy)}</button>
+          <button type="button" class="script-link">${escapeHtml(d.openScript)}</button>
           ${pageBtnHtml}
         </div>
       `;
       div.querySelector(".copy-btn").addEventListener("click", function() {
         copyName(this, item.en);
+      });
+      div.querySelector(".script-link").addEventListener("click", function() {
+        copyAndOpenScript(item.en);
       });
       list.appendChild(div);
     });
