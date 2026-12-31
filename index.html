@@ -338,6 +338,7 @@
     padding: 5px 8px;
     background: rgba(244, 63, 94, 0.14);
     white-space: nowrap;
+    cursor: pointer;
   }
   .script-link:hover {
     border-color: var(--red);
@@ -882,7 +883,10 @@
     if (navigator.clipboard && enName) {
       navigator.clipboard.writeText(enName).catch(() => {});
     }
-    window.open(SCRIPTBLOX_URL, "_blank", "noopener,noreferrer");
+    const targetUrl = enName
+      ? `${SCRIPTBLOX_URL}?q=${encodeURIComponent(enName)}`
+      : SCRIPTBLOX_URL;
+    window.open(targetUrl, "_blank", "noopener,noreferrer");
   }
 
   function renderResults(items) {
